@@ -1,0 +1,29 @@
+R&G Pinball — shared leaderboard integration
+
+Implemented locally:
+- High Scores centered in the desktop right-hand column.
+- R&G Pinball selector, top ten rankings, empty state and direct Play link.
+- Final score emitted once only after the three-ball game ends, never on a hit,
+  pause or restart. Restart resets the end notification for the next run.
+- Existing three-character initials dialog, public rank, retry/idempotency,
+  rate limiting and shared score API reused. Successful save refreshes rankings.
+- Standalone prototype does not submit scores: only the assembled Arcade opts in.
+
+Storage and deployment:
+Migration 0003_pinball_scores.sql extends the database game constraint and copies
+all existing score fields unchanged. It must be applied to the production D1
+database before deploying the new pinball score API/client. No production
+migration, database write, commit, push or deployment was performed in this pass.
+Existing Hat Rack Rhythm, Ur In Trouble and Wall records are preserved.
+
+Validation:
+- In-memory migration test preserves an existing score, ID, timestamp and hash.
+- API tests accept/rank pinball independently of the existing two games.
+- Real local browser game: three natural balls, 300 points. Two-character entry
+  rejected; WQA submitted as rank #1. Tracker updated and survived refresh.
+- Restart reset to three balls and did not submit an unfinished run.
+- Scoreboard measured 280px wide, centered in its 330px desktop column.
+- Three ranking options accessible at 390px; no horizontal overflow or console
+  errors. Browser emulation only; no physical-device test.
+- Local preview uses an isolated, temporary in-memory database. WQA is a local
+  test run, not a fabricated production leaderboard entry.

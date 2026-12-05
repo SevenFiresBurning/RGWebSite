@@ -5,10 +5,11 @@
     const svg=panel.querySelector('.patch-current'),links=[...panel.querySelectorAll('.patch-port')];
     const timers=new WeakMap();
     function select(link,index) {
-      const branch=svg.querySelector(`[data-port="${index}"]`);
+      const branch=svg?.querySelector(`[data-port="${index}"]`);
       branch?.classList.toggle('is-selected',link.matches(':hover,:focus-visible')||link.classList.contains('is-contact'));
     }
     function draw() {
+      if(panel.classList.contains('support-panel'))return;
       const box=panel.getBoundingClientRect(); if(!box.width) return;
       const points=links.map(link=>{const socket=link.querySelector('.patch-socket').getBoundingClientRect();return {x:socket.left-box.left+socket.width/2,y:socket.top-box.top,bus:socket.top-box.top-8};});
       let d=`M4 ${points[0].bus} H10 l3 -3 3 6 3 -6 3 6 3 -3 H${points[0].x}`;

@@ -24,7 +24,7 @@
     body.replaceChildren();
     document.querySelector('.score-table caption').textContent = selector.selectedOptions[0].textContent+' — Top 10';
     const play = document.querySelector('#score-play');
-    play.href = game === 'ur-in-trouble' ? '../../arcade/games/urine-trouble/index.html' : '../../arcade/games/hatgame/index.html';
+    play.href = game === 'rg-pinball' ? (document.querySelector('#pin-start-panel').hidden?'#pin-machine':'#pin-play') : game === 'ur-in-trouble' ? '../../arcade/games/urine-trouble/index.html' : '../../arcade/games/hatgame/index.html';
     play.textContent = 'Play '+selector.selectedOptions[0].textContent;
     const message = document.querySelector('#score-empty');
     message.hidden = false; message.textContent = 'Loading public scores…';
@@ -43,6 +43,7 @@
     message.textContent = 'No public scores yet. Finish a run to enter your initials.';
   }
   let wallRequest = 0;
+  document.addEventListener('rg:score-saved',event=>{const button=gameButtons.find(item=>item.dataset.scoreGame===event.detail.game);if(button)selectGame(button);});
   let activeNotes = [];
   const noteNodes=new Map();
   const venue = document.querySelector('[aria-labelledby="wall-heading"] .venue-wall');
@@ -51,7 +52,8 @@
     const scores=document.querySelector('[aria-labelledby="scores-heading"]');
     const games=document.querySelector('.arcade-collection');
     const bottom=matchMedia('(min-width:1150px)').matches?Math.max(scores.getBoundingClientRect().bottom,games.getBoundingClientRect().bottom):scores.getBoundingClientRect().bottom;
-    venue.style.height=Math.max(240,bottom-venue.getBoundingClientRect().top)+'px';
+    // A6 stacks Wall and scores: measuring the directory below would feed height back into itself.
+    venue.style.height=document.querySelector('.arcade-room')?'auto':Math.max(240,bottom-venue.getBoundingClientRect().top)+'px';
     const now=Date.now()+(store.wallClockOffset||0);
     activeNotes.forEach(note => {
       const mark=noteNodes.get(note.id);

@@ -2,23 +2,31 @@
 const fs=require('fs'),path=require('path');
 const {articlePage,articleListing}=require('./article-layout.cjs');
 const {connectionPanel}=require('./connection-panel.cjs');
+const {homeNavigation}=require('./home-navigation.cjs');
+const {arcadeDirectory}=require('./arcade-directory.cjs');
+const {sharedMachines,sharedMachineAssets}=require('./shared-machines.cjs');
 const root=path.resolve(__dirname,'..'),config=JSON.parse(fs.readFileSync(root+'/site.config.json','utf8'));
+require('node:child_process').execFileSync(process.execPath,[root+'/scripts/build-jukebox.mjs'],{stdio:'pipe'});
 const check=process.argv.includes('--check'),byFile=new Map(config.pages.map(p=>[p.file,p]));let stale=[];
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const url=f=>config.siteUrl+'/'+f.replace(/index\.html$/,'');
 const relative=(from,to)=>path.posix.relative(path.posix.dirname(from),to)||'index.html';
 function ancestors(p){const result=[];while(p){result.unshift(p);p=byFile.get(p.parent)}return result}
-function header(page){const chain=ancestors(page).map(p=>p.file);
+// Content ancestry drives breadcrumbs; navigation ancestry stays frozen until Prompt 2.
+const navigationParent=p=>Object.hasOwn(p,'navigationParent')?p.navigationParent:p.parent;
+function navigationAncestors(p){const result=[];while(p){result.unshift(p);p=byFile.get(navigationParent(p))}return result}
+function header(page){const chain=navigationAncestors(page).map(p=>p.file);
  const link=(f,label,cls='',fragment='')=>`<a${cls?` class="${cls}"`:''} href="${relative(page.file,f)}${fragment?'#'+fragment:''}"${fragment?(page.article&&f==='resources/index.html'?' aria-current="location"':''):page.file===f?' aria-current="page"':chain.includes(f)?' aria-current="location"':''}>${esc(label)}</a>`;
- function children(parent){const overrides=byFile.get(parent)?.navigationLinks;if(overrides)return overrides.map(p=>`<li>${link(p.file,p.title,'',p.fragment||'')}</li>`).join('\n');return config.pages.filter(p=>p.parent===parent&&p.navigation!==false).map(p=>`<li>${link(p.file,p.title)}${config.pages.some(c=>c.parent===p.file&&c.navigation!==false)?`<ul>${children(p.file)}</ul>`:''}</li>`).join('\n')}
+ function children(parent){const overrides=byFile.get(parent)?.navigationLinks;if(overrides)return overrides.map(p=>`<li>${link(p.file,p.title,'',p.fragment||'')}</li>`).join('\n');return config.pages.filter(p=>navigationParent(p)===parent&&p.navigation!==false).map(p=>`<li>${link(p.file,p.navigationTitle||p.title)}${config.pages.some(c=>navigationParent(c)===p.file&&c.navigation!==false)?`<ul>${children(p.file)}</ul>`:''}</li>`).join('\n')}
  return `<header class="site-header">
   <a class="brand" href="${relative(page.file,'index.html')}" aria-label="Resistance and Ground home"><span class="brand-mark" aria-hidden="true">⏚</span><span>RESISTANCE<br />&amp; GROUND</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">+</span></button>
   <nav id="main-nav" aria-label="Main navigation">
-${config.navigation.map((f,i)=>{const p=byFile.get(f),kids=config.pages.some(c=>c.parent===f&&c.navigation!==false);if(!kids)return link(f,p.title,f==='contact/index.html'?'nav-contact':'');return `<div class="nav-dropdown"><div class="nav-topline">${link(f,p.title,'nav-overview')}<button class="nav-submenu-toggle" type="button" aria-label="Toggle ${esc(p.title)} submenu" aria-expanded="false" aria-controls="nav-section-${i}"><span aria-hidden="true">⌄</span></button></div><div class="nav-submenu" id="nav-section-${i}"><ul>${children(f)}</ul></div></div>`}).join('\n')}
+${config.navigation.map((f,i)=>{const p=byFile.get(f),kids=p.navigationLinks?.length||config.pages.some(c=>navigationParent(c)===f&&c.navigation!==false);if(!kids)return link(f,p.title,f==='contact/index.html'?'nav-contact':'');return `<div class="nav-dropdown"><div class="nav-topline">${link(f,p.title,'nav-overview')}<button class="nav-submenu-toggle" type="button" aria-label="Toggle ${esc(p.title)} submenu" aria-expanded="false" aria-controls="nav-section-${i}"><span aria-hidden="true">⌄</span></button></div><div class="nav-submenu" id="nav-section-${i}"><ul>${children(f)}</ul></div></div>`}).join('\n')}
   </nav>
 </header>`}
 function metadata(p){const image=p.image||config.defaultSocialImage||'assets/rg-social-card.png',imageInfo=config.images[image],isArticle=Boolean(p.article);const entity={'@context':'https://schema.org','@type':isArticle?'Article':'WebPage',name:p.title,description:p.description,url:url(p.file),isPartOf:{'@type':'WebSite',name:'Resistance & Ground',url:config.siteUrl+'/'}};if(isArticle)Object.assign(entity,{headline:p.title,mainEntityOfPage:url(p.file),image:config.siteUrl+'/'+image,author:{'@type':'Organization',name:'Resistance & Ground',url:config.siteUrl+'/'},publisher:{'@type':'Organization',name:'Resistance & Ground',url:config.siteUrl+'/'}});
+ if(p.file==='music-media/publishing/index.html')entity.about={'@type':'Organization',name:'R&G Publishing',url:url(p.file),parentOrganization:{'@type':'Organization',name:'Resistance & Ground',url:config.siteUrl+'/'}};
  const crumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:ancestors(p).map((a,i)=>({'@type':'ListItem',position:i+1,name:a.file==='index.html'?'Home':a.title,item:url(a.file)}))};
  return `<!-- rg:metadata -->
 <title>${esc(p.file==='index.html'?'Resistance & Ground — Web & Systems, Music & Media, Publishing & Artist Services':p.title+' — Resistance & Ground')}</title>
@@ -61,6 +69,8 @@ function canonicalLinks(html,file){return html.replace(/href="([^"]+)"/g,(match,
  return `href="${esc('/'+resolved.replace(/index\.html$/,'')+target.search+target.hash)}"`;
 });}
 for(const p of config.pages){let s=p.article?articlePage(p,config):fs.readFileSync(root+'/'+p.file,'utf8');
+s=s.replace(/<!-- rg:pinball-cabinet -->[\s\S]*?<!-- \/rg:pinball-cabinet -->/g,()=>"<!-- rg:pinball-cabinet -->"+fs.readFileSync(root+'/scripts/templates/arcade/pinball.html','utf8')+"<!-- /rg:pinball-cabinet -->");
+s=s.replace(/<!-- rg:arcade-directory -->[\s\S]*?<!-- \/rg:arcade-directory -->/,'<!-- rg:arcade-directory -->'+arcadeDirectory()+'<!-- /rg:arcade-directory -->');
 s=s.replace(/<!-- rg:connections -->[\s\S]*?<!-- \/rg:connections -->/g,'').replace(/<!-- rg:connection-assets -->[\s\S]*?<!-- \/rg:connection-assets -->/g,'');
 s=s.replace(/<!-- rg:yeschef-demo-action -->[\s\S]*?<!-- \/rg:yeschef-demo-action -->/g,()=>yesChefDemoAction());
 s=s.replace('</head>',`<!-- rg:connection-assets --><link rel="stylesheet" href="${relative(p.file,'connection-panel.css')}?v=slim-4" /><script src="${relative(p.file,'connection-panel.js')}?v=slim-4" defer></script><!-- /rg:connection-assets --></head>`);
@@ -74,9 +84,18 @@ if(p.file!=='index.html'){
  s=s.replace('<!-- /rg:breadcrumbs -->','<!-- /rg:breadcrumbs --><!-- rg:component-start -->'+componentLine()+'<!-- /rg:component-start -->');
  s=s.replace('</main>','<!-- rg:component-end -->'+componentLine(true)+'<!-- /rg:component-end --></main>');
 }
-if(p.file==='index.html')s=s.replace(/(<section class="home-hero">[\s\S]*?<\/section>)/,'$1'+connectionPanel(p,config));
+if(p.file==='index.html'){
+ s=s.replace(/<!-- rg:home-navigation -->[\s\S]*?<!-- \/rg:home-navigation -->/,'<!-- rg:home-navigation -->'+homeNavigation()+'<!-- /rg:home-navigation -->');
+ s=s.replace('<!-- rg:home-support -->','<!-- rg:home-support -->'+connectionPanel(p,config));
+ if(!s.includes('home-navigation.css'))s=s.replace('</head>','<link rel="stylesheet" href="home-navigation.css" /><script src="home-navigation.js" defer></script></head>');
+}
 else s=s.replace('<!-- /rg:component-start -->','<!-- /rg:component-start -->'+connectionPanel(p,config));
+s=s.replace(/<!-- rg:shared-machines -->[\s\S]*?<!-- \/rg:shared-machines -->/g,'').replace(/<!-- rg:machine-assets -->[\s\S]*?<!-- \/rg:machine-assets -->/g,'');
+s=s.replace('</head>',sharedMachineAssets()+'</head>');
+if(p.file==='web-development/built-by-rg/arcade/index.html')s=s.replace('<!-- rg:arcade-machines-slot -->','<!-- rg:arcade-machines-slot -->'+sharedMachines(p,config));else s=s.replace('<footer',sharedMachines(p,config)+'<footer');
 output(p.file,canonicalLinks(s,p.file))}
+// The approved pinball preview participates in music coordination, never standalone engines.
+{const file='prototypes/pinball/index.html';let s=fs.readFileSync(root+'/'+file,'utf8').replace(/<!-- rg:shared-machines -->[\s\S]*?<!-- \/rg:shared-machines -->/g,'').replace(/<!-- rg:machine-assets -->[\s\S]*?<!-- \/rg:machine-assets -->/g,'');s=s.replace('</head>',sharedMachineAssets()+'</head>').replace('<footer',sharedMachines({file},config)+'<footer');output(file,s);}
 const rules=[];
 for(const[from,to]of Object.entries(config.redirects)){const dest='/'+to.replace(/index\.html$/,'');for(const old of from.endsWith('/index.html')?['/'+from,'/'+from.replace(/index\.html$/,''),'/'+from.replace(/\/index\.html$/,'')]:['/'+from])rules.push(`${old} ${dest} 301`)}
 output('_redirects',rules.join('\n')+'\n');

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {billChangerMarkup,validatePaymentPorts} from '../prototypes/bill-changer/bill-changer.js';
+const config=JSON.parse(fs.readFileSync(new URL('../site.config.json',import.meta.url))),ports=config.connections.find(g=>g.id==='pay').ports;
+const markup=billChangerMarkup(ports);
+assert.deepEqual(validatePaymentPorts([...ports].reverse()).map(p=>p.label),['PayPal','Venmo','Cash App']);
+const links=[...markup.matchAll(/<a href="([^"]+)" target="_blank" rel="noopener noreferrer"/g)].map(m=>m[1].replaceAll('&amp;','&'));
+assert.deepEqual(links,ports.map(p=>p.href));assert.equal(links.length,3);
+assert(links.every(url=>!new URL(url).search),'No prefilled payment amounts');
+for(const text of ['PLAY FREE.','KEEP IT INDEPENDENT.','Your support helps us keep doing that.','That\'s support, too.','Suggestions only.'])assert(markup.includes(text));
+assert(markup.includes('aria-haspopup="dialog"'));assert(markup.includes('aria-labelledby="rg-changer-title"'));assert(markup.includes('aria-describedby="rg-changer-copy"'));
+assert(!/<(?:iframe|form|script)\b/.test(markup));assert(!/input\b/.test(markup));
+assert.throws(()=>validatePaymentPorts([]));assert.throws(()=>billChangerMarkup(ports,'bad"id'));
+assert.throws(()=>validatePaymentPorts(ports.map((p,i)=>i? p:{...p,href:'javascript:alert(1)'})));
+assert.throws(()=>validatePaymentPorts(ports.map((p,i)=>i? p:{...p,icon:'https://example.com/track.svg'})));
+assert(!/https?:/.test(fs.readFileSync(new URL('../prototypes/bill-changer/bill-changer.css',import.meta.url),'utf8')));
+console.log('PASS: exact shared payment destinations/security attributes, no amount-prefill or payment collection, required messages, dialog semantics and invalid configuration rejection.');

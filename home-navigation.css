@@ -1,0 +1,183 @@
+/* Visible destinations; electricity is a progressive enhancement. */
+.home-arrival { display:block; padding:42px 5% 38px; }
+.home-arrival-heading { text-align:center; margin:0 auto 42px; }
+.home-arrival h1 { font-size:clamp(36px,4.5vw,68px); letter-spacing:-.045em; line-height:1.13; margin:8px 0 16px; }
+.home-arrival .home-description { max-width:none; margin:0; }
+.home-composition { display:grid; grid-template-columns:128px minmax(0,1fr); gap:38px; max-width:1360px; margin:auto; align-items:start; }
+.home-support-slot { padding-top:165px; position:relative; z-index:4; }
+.home-navigation-stage { position:relative; min-width:0; isolation:isolate; }
+.home-professional { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
+.home-destination { position:relative; display:flex; flex-direction:column; gap:9px; min-width:0; min-height:88px; padding:12px 18px 12px 0; color:var(--ink); text-align:left; text-decoration:none; }
+.home-destination-label { font:500 clamp(16px,1.5vw,21px)/1.35 'Space Grotesk',sans-serif; color:var(--ink); transition:color .8s ease; }
+.home-destination-copy { color:var(--muted); font-size:12px; line-height:1.6; max-width:230px; }
+.home-destination-arrow { position:absolute; right:0; top:14px; color:#a6baf0; font-size:15px; }
+.home-destination:focus-visible { outline:2px solid var(--blue); outline-offset:6px; }
+.home-experiences { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr); gap:32px; align-items:center; margin-top:64px; }
+.home-original-logo { grid-column:2; grid-row:1; width:100%; max-width:360px; justify-self:center;  }
+.home-original-logo img { display:block; width:100%; height:auto; filter:none; mix-blend-mode:normal; border-radius:0; transition:filter .9s ease; }
+.home-original-logo.is-energized img { filter:brightness(1.06) drop-shadow(0 0 7px #7b9eff25); }
+.home-destination--arcade { grid-column:1; grid-row:1; }
+.home-destination--market { grid-column:3; grid-row:1; }
+.home-art-entrance { padding:0 0 18px; }
+.home-art-entrance img { width:100%; height:auto; aspect-ratio:1.8; object-fit:contain; display:block; margin-bottom:10px; transition:filter .9s ease; }
+.home-art-entrance .home-destination-arrow { top:auto; bottom:20px; }
+.home-showcase-link { text-align:center; margin:30px 0 0; font-size:12px; }
+.home-showcase-link a { color:var(--muted); }
+.home-energy { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; overflow:visible; }
+.home-energy path { fill:none; stroke:#6c83a4; stroke-width:1; vector-effect:non-scaling-stroke; opacity:0; transition:opacity .9s ease; }
+.home-energy .home-energy-pulse { stroke:#a7bffc; stroke-width:1.5; stroke-dasharray:.075 .925; stroke-dashoffset:1; }
+.home-energy .is-active .home-energy-trace { opacity:.45; }
+.home-energy .is-active .home-energy-pulse { animation:home-energy-travel 1.8s ease-in-out both; }
+.home-destination.is-energized .home-destination-label { color:#b7caff; transition-delay:1.4s; }
+.home-art-entrance.is-energized img { filter:brightness(1.12); transition-delay:1.4s; }
+@keyframes home-energy-travel { 0%{stroke-dashoffset:1;opacity:0} 8%,85%{opacity:.8} 100%{stroke-dashoffset:0;opacity:0} }
+@keyframes home-logo-arrive { from{opacity:0;filter:brightness(.8)} to{opacity:1;filter:brightness(1)} }
+/* Reuse the existing sockets and momentary switch artwork. */
+.patch-panel.support-panel { width:100%; margin:0; padding:12px 10px; background:#13171d; box-shadow:none; border:1px solid #343e4a; }
+.support-panel h2 { font-size:12px; line-height:1.5; margin:0 0 12px; letter-spacing:.04em; }
+.support-panel .support-groups { display:flex; flex-direction:column; gap:6px; }
+.support-panel details { position:relative; }
+.support-panel summary { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; font-size:13px; list-style:none; }
+.support-panel summary::-webkit-details-marker { display:none; }
+.support-panel summary::after { content:'+'; margin-left:auto; color:#9eb4f5; }
+.support-panel details[open] summary::after { content:'−'; }
+.support-panel details[open] summary { color:#b7caff; }
+.support-contact { width:15px; height:23px; flex:none; border:1px solid #566171; background:#090c10; position:relative; box-shadow:inset 0 0 0 2px #242c37; }
+.support-contact::after { content:''; position:absolute; left:5px; top:5px; width:4px; height:14px; background:linear-gradient(90deg,#717c88,#e0e4e8,#707a87); transform:rotate(-22deg); transition:transform .35s; }
+details[open] .support-contact::after { transform:rotate(18deg); }
+.support-panel .patch-group { position:absolute; top:-8px; left:calc(100% + 12px); width:290px; padding:14px; background:#141a22; border:1px solid #536276; box-shadow:0 10px 20px #0006; z-index:8; }
+.support-panel .patch-group h3 { font:11px/1.4 ui-monospace,monospace; margin:0 0 12px; color:#b7caff; text-transform:uppercase; letter-spacing:.1em; }
+.support-panel .patch-group::after,.support-panel::after,.support-panel .patch-group ul::before { display:none; }
+.support-panel .patch-group ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.support-panel .patch-port { min-height:64px; }
+.support-panel .patch-label { font-size:11px; }
+.support-panel .support-note { font-size:10px; line-height:1.6; color:var(--muted); margin:12px 0 0; }
+.support-panel summary:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+@media(min-width:951px) { #main-nav { gap:16px; } #main-nav > a,#main-nav .nav-overview { font-size:12px; } }
+@media(max-width:1100px) and (min-width:701px) { .home-composition { grid-template-columns:110px minmax(0,1fr); gap:24px; } .home-experiences { gap:20px; } .home-professional { gap:18px; } .home-destination-label { font-size:16px; } }
+@media(max-width:700px) {
+ .home-arrival { padding:30px 6% 38px; }
+ .home-arrival-heading { margin-bottom:26px; }
+ .home-composition { display:flex; flex-direction:column; gap:26px; }
+ .home-support-slot { order:2; padding:0; width:100%; }
+ .home-navigation-stage { width:100%; }
+ .home-professional { grid-template-columns:1fr; gap:8px; }
+ .home-destination { min-height:68px; padding-block:10px; }
+ .home-destination-label { font-size:18px; }
+ .home-destination-copy { max-width:none; font-size:12px; }
+ .home-experiences { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 20px; margin-top:26px; }
+ .home-original-logo { grid-column:1/-1; grid-row:1; width:min(78%,300px); }
+ .home-destination--arcade { grid-column:1; grid-row:2; }
+ .home-destination--market { grid-column:2; grid-row:2; }
+ .home-showcase-link { margin-top:12px; }
+ .support-panel .support-groups { flex-direction:row; gap:20px; }
+ .support-panel details { position:static; flex:1; }
+ .patch-panel.support-panel { padding:14px 16px; }
+ .support-panel .patch-group { position:static; width:auto; margin:8px 0 0; padding:12px 0; border:0; box-shadow:none; background:transparent; }
+ .support-panel:has(details[open]) .support-groups { flex-wrap:wrap; }
+ .support-panel details[open] { flex-basis:100%; order:2; }
+ .support-panel .support-note { margin-top:10px; }
+ .home-energy { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .home-arrival * { animation:none!important; transition:none!important; }
+ .home-energy .is-active .home-energy-trace { opacity:.45; }
+ .home-energy-pulse { display:none; }
+}
+@media(forced-colors:active) { .home-destination:focus-visible,.support-panel summary:focus-visible { outline-color:Highlight; } }
+/* Keep utility flyouts in the clear band between services and project artwork. */
+@media(min-width:701px) {
+ .home-experiences { margin-top:104px; }
+ .support-panel details { position:static; }
+ .support-panel .patch-group { top:-70px; }
+}
+.home-energy { z-index:1; }
+.home-professional,.home-art-entrance,.home-showcase-link { position:relative; z-index:2; }
+@media(max-width:700px) {
+ .support-panel .support-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 20px; }
+ .support-panel details { display:contents; }
+ .support-panel summary { grid-row:1; }
+ .support-panel details:first-child summary { grid-column:1; }
+ .support-panel details:last-child summary { grid-column:2; }
+ .support-panel .patch-group { grid-column:1/-1; grid-row:2; width:100%; box-sizing:border-box; }
+}
+@media(max-width:700px) {
+ .support-panel .support-groups,.support-panel:has(details[open]) .support-groups { display:flex; flex-wrap:nowrap; position:relative; gap:20px; }
+ .support-panel details,.support-panel details[open] { display:block; position:static; flex:1 1 0; order:0; }
+ .support-panel .support-groups:has(details[open]) { padding-bottom:142px; }
+ .support-panel .patch-group { position:absolute; top:48px; left:0; right:0; width:100%; margin:0; padding:14px 0; }
+}
+/* Composition follows the supplied four-branch reference. */
+.home-arrival-heading { margin-bottom:22px; padding-left:166px; }
+.home-arrival h1 { font-size:clamp(34px,3.8vw,56px); }
+.home-original-logo { width:260px; max-width:100%; margin:0 auto; }
+.home-navigation-stage > .home-description { position:relative; z-index:2; display:table; margin:22px auto 0; padding:4px 14px; max-width:100%; box-sizing:border-box; background:var(--paper); font-size:15px; text-align:center; }
+.home-support-slot { padding-top:38px; }
+.home-professional { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:64px; }
+.home-professional .home-destination { justify-content:center; align-items:center; min-height:82px; padding:12px 18px; border:1px solid #445064; border-radius:3px; background:#1b2027; text-align:center; transition:background-color .8s,border-color .8s; }
+.home-professional .home-destination-label { font-size:18px; line-height:1.35; max-width:210px; }
+.home-professional .home-destination-copy,.home-professional .home-destination-arrow { display:none; }
+.home-professional .home-destination.is-energized { border-color:var(--blue); background:#1b2027; transition-delay:1.4s; }
+.home-professional .home-destination.is-energized .home-destination-label { color:var(--blue); }
+.home-experiences { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:28px; }
+.home-destination--arcade,.home-destination--market { grid-column:auto; grid-row:auto; }
+.home-art-entrance { padding:0 0 16px; }
+.home-art-entrance img { aspect-ratio:2.05; object-fit:contain; margin-bottom:12px; }
+.home-art-entrance .home-destination-label { text-transform:uppercase; letter-spacing:.04em; font-size:22px; }
+.home-energy .home-energy-trace { opacity:.12; }
+.home-energy .is-active .home-energy-trace { stroke:var(--blue); opacity:.7; }
+.home-energy .home-energy-pulse { stroke:var(--blue); }
+.support-panel .patch-group { top:10px; }
+@media(max-width:1100px) and (min-width:701px) {
+ .home-arrival-heading { padding-left:134px; }
+ .home-professional .home-destination-label { font-size:15px; }
+ .home-original-logo { width:240px; }
+}
+@media(max-width:700px) {
+ .home-arrival-heading { padding-left:0; margin-bottom:22px; }
+ .home-original-logo { width:min(72%,260px); }
+ .home-professional { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:30px; }
+ .home-professional .home-destination { min-height:82px; padding:12px; }
+ .home-professional .home-destination-label { font-size:15px; }
+ .home-navigation-stage > .home-description { font-size:14px; margin-top:16px; padding-inline:0; }
+ .home-experiences { margin-top:22px; gap:18px; }
+ .home-art-entrance .home-destination-label { font-size:18px; }
+ .home-art-entrance .home-destination-copy { font-size:11px; }
+ .home-support-slot { padding:0; }
+ .support-panel .patch-group { top:48px; }
+}
+/* Exact circular ground-symbol geometry from the supplied SVG reference. */
+.home-original-logo { width:220px; }
+.home-ground-emblem { display:block; width:100%; height:auto; fill:none; stroke:#ddd; stroke-width:2; transition:stroke .9s ease,filter .9s ease; }
+.home-original-logo:hover .home-ground-emblem,
+.home-original-logo.is-energized .home-ground-emblem { stroke:#ddd; filter:none; }
+@media(max-width:700px) { .home-original-logo { width:min(64%,220px); } }
+/* The common vertical feed is absent at rest and energizes before any branch. */
+.home-energy .home-feed-trace { opacity:0; stroke:var(--blue); transition:opacity .45s ease; }
+.home-energy .home-energy-feed.is-active .home-feed-trace { opacity:.7; }
+.home-energy .home-feed-pulse { opacity:0; stroke:var(--blue); stroke-width:1.5; stroke-dasharray:.12 .88; stroke-dashoffset:1; }
+.home-energy .home-energy-feed.is-active .home-feed-pulse { animation:home-energy-travel .08s linear both; }
+.home-energy .is-active .home-energy-trace { transition-delay:.08s; }
+.home-energy .is-active .home-energy-pulse { animation:home-energy-travel .24s linear .08s both; }
+.home-destination.is-energized .home-destination-label,
+.home-professional .home-destination.is-energized,
+.home-art-entrance.is-energized img { transition-delay:.08s; }
+@media(prefers-reduced-motion:reduce) {
+ .home-energy .home-feed-pulse { display:none; }
+ .home-energy .is-active .home-energy-trace { transition-delay:0s; }
+}
+/* A restrained blue current travels around the reference circle itself. */
+.home-ground-emblem .home-ground-current { stroke:var(--blue); stroke-width:2.2; stroke-dasharray:.14 .86; stroke-dashoffset:1; opacity:0; transform:rotate(-90deg); transform-origin:55px 55px; }
+.home-original-logo.is-orbiting .home-ground-current { animation:home-circle-current 3s linear both; }
+@keyframes home-circle-current { 0% { stroke-dashoffset:1; opacity:0; } 8%,90% { opacity:.85; } 100% { stroke-dashoffset:0; opacity:0; } }
+@media(prefers-reduced-motion:reduce) {
+ .home-original-logo.is-orbiting .home-ground-current { animation:none!important; stroke-dasharray:none; opacity:.55; }
+}
+
+/* Near-immediate wire response; the feed retains a brief head start. */
+.home-energy path { transition-duration:.08s; }
+.home-destination-label,.home-professional .home-destination,.home-art-entrance img { transition-duration:.08s; }
+
+/* Retain a dim conductive path after its first activation. */
+.home-energy .is-charged:not(.is-active) .home-energy-trace { opacity:.28; stroke:var(--blue); }
+.home-energy .home-energy-feed.is-charged:not(.is-active) .home-feed-trace { opacity:.24; }

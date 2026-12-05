@@ -1,0 +1,80 @@
+[
+  {
+    "command": "sync-site.cjs",
+    "status": 0,
+    "stdout": "Shared site files generated.\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-site.cjs",
+    "status": 0,
+    "stdout": "Shared navigation, metadata, redirects and sitemap are current.\nPASS: 3 manifest entries; unique IDs, existing assets/routes, safe static directory, explicit controls/credits/status and score integration IDs.\nPASS: 20 generated companion bays, 3 preserved Follow ports, removed legacy Pay prompts, full Arcade mode, pinball coordination and standalone exclusions.\nPASS: 20 canonical pages, 14 legacy pages, case-sensitive paths, fragments, metadata, labels, forms, and JS syntax.\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-seo.cjs",
+    "status": 0,
+    "stdout": "PASS: 20 unique indexable canonical sitemap entries, one HTTPS canonical per public page, clean internal page links, preserved game noindex and query forwarding.\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-arcade-directory.cjs",
+    "status": 0,
+    "stdout": "PASS: 3 manifest entries; unique IDs, existing assets/routes, safe static directory, explicit controls/credits/status and score integration IDs.\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-arcade-assembly.cjs",
+    "status": 0,
+    "stdout": "PASS: assembled component uniqueness, static directory bypass, lazy engine, no initial loop, failure isolation, mobile order, nonoverlapping controls and collision navigation hooks.\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-gallery-demos.cjs",
+    "status": 0,
+    "stdout": "PASS: 20 production files; demo links/assets, case-sensitive paths, JS syntax, noindex and excluded development files.\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-public-scores.cjs",
+    "status": 0,
+    "stdout": "PASS: public scores, atomic Wall storage, validation, retries, rate limits, 14-day expiry, 50-note capacity, stable tie-breaking, trusted timestamps, preserved scores, deterministic aging and readable scaling.\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-pinball.mjs",
+    "status": 0,
+    "stdout": "PASS: 20 pinball mechanics/input tests; 12000 physics steps in 501.97 ms (0.0418 ms/step, Node only).\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-pinball-schematic.mjs",
+    "status": 0,
+    "stdout": "PASS: six real collision-driven branches, isolated states, retrigger/reset/expiry, reduced motion, orthogonal paths, component alignment and corner-following current.\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-pinball-slingshots.mjs",
+    "status": 0,
+    "stdout": "PASS: completed-run baseline, persistence, strict record comparison, once per run, restart, blocked storage, deterministic wooden surfaces, six screw contacts and effect expiry/reduced motion.\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-jukebox.mjs",
+    "status": 0,
+    "stdout": "PASS: 18 jukebox catalog/controller checks.\nGenerated demo media and byte accounting\nProduction remains empty\nBoth rights and all website permissions required\nTrack cap and total storage cap\nUnapproved, duplicate, private and unsafe metadata rejected\nMissing media and wrong bytes rejected\nNo unsolicited audio source or load\nDeliberate play uses one element\nPause preserves position\nResume preserves position\nNext changes source without adding players\nPrevious returns selection\nVolume, mute and seek\nBuffering stops playing visual state\nCompletion stops without advancing or autoplay\nPlayback failure gives error state\nPage-level suspension requires deliberate resume\nDestroy removes source and stops playback\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-bill-changer.mjs",
+    "status": 0,
+    "stdout": "PASS: exact shared payment destinations/security attributes, no amount-prefill or payment collection, required messages, dialog semantics and invalid configuration rejection.\n",
+    "stderr": ""
+  },
+  {
+    "command": "check-playback-state.mjs",
+    "status": 0,
+    "stdout": "PASS: session state serialization, sanitization, blocked-storage fallback, track/time/volume/mute restoration, explicit Resume, no initial source/load/play and interrupted-seek preservation.\n",
+    "stderr": ""
+  }
+]

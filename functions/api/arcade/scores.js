@@ -1,4 +1,4 @@
-const games = new Set(['hat-rack-rhythm', 'ur-in-trouble']);
+const games = new Set(['hat-rack-rhythm', 'ur-in-trouble', 'rg-pinball']);
 const json = (value, status=200) => new Response(JSON.stringify(value), {status, headers:{'Content-Type':'application/json', 'Cache-Control':'no-store'}});
 export async function onRequest({request,env}) {
   if (!env.ARCADE_DB) return json({error:'Public scores are not connected yet.'},503);

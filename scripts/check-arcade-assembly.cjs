@@ -1,0 +1,16 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const read=p=>fs.readFileSync(require('node:path').resolve(__dirname,'..',p),'utf8');
+const html=read('web-development/built-by-rg/arcade/index.html'),runtime=read('arcade-assembly.js'),css=read('arcade-assembly.css');
+for(const id of ['pin-machine','pin-canvas','pin-play','wall-notes','wall-form','score-game','shared-jukebox-host','shared-changer-host'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id+' must exist once');
+assert(html.includes('href="#game-directory"'),'Direct browsing bypass');
+assert(html.indexOf('<!-- rg:shared-machines -->')<html.indexOf('</main>'),'One shared pair in room');
+assert(!html.includes('<iframe'),'No embedded standalone engines');
+assert.equal((html.match(/src="\/shared-machines.js"/g)||[]).length,1);
+assert(runtime.indexOf("import('./prototypes/pinball/game.js')")>runtime.indexOf("play.addEventListener('click'"),'Engine imports only on Play');
+assert(!runtime.includes('requestAnimationFrame'),'Dormant cabinet has no animation loop');
+assert(runtime.includes('return {reset(){}}'),'Manifest failure keeps pinball and directory usable');
+assert(css.includes('.arcade-directory{order:1')&&css.includes('.arcade-music{order:2')&&css.includes('.arcade-community{order:3'),'Mobile order');
+assert(css.includes('position:static;background:#151a1d'),'Controls never overlay playfield');
+assert(read('web-development/arcade/features.js').includes("document.querySelector('.arcade-room')?'auto'"),'No wall/directory height feedback');
+assert(read('prototypes/pinball/game.js').includes('destinations.hit?.(event.id)'),'Actual collision signal to original navigation layer');
+console.log('PASS: assembled component uniqueness, static directory bypass, lazy engine, no initial loop, failure isolation, mobile order, nonoverlapping controls and collision navigation hooks.');

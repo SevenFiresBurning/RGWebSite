@@ -48,6 +48,8 @@
   document.querySelectorAll('.page-component-line').forEach(line => {
     const svg = line.querySelector('svg');
     const drawLine = () => {
+      // Arcade owns its continuous three-resistor feed through Follow to the cabinet.
+      if(document.querySelector('.arcade-room')&&!line.classList.contains('page-component-line--end'))return;
       const width = line.clientWidth;
       if (!width) return;
       const middle = width / 2;

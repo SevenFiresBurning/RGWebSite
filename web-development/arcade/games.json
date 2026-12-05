@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "deviceSupportNote": "Devices reflect implemented input and responsive code, not physical-device certification.",
+  "games": [
+    {
+      "id": "ur-in-trouble",
+      "title": "Ur In Trouble",
+      "description": "A playable school-hallway runner prototype: dodge obstacles, jump, and reach the restroom before it’s too late. Includes keyboard and touch controls; balancing is still in development.",
+      "eyebrow": "A bathroom dash with consequences.",
+      "artwork": {
+        "src": "/web-development/arcade/previews/urine-trouble.png",
+        "alt": "Ur In Trouble artwork: two students racing toward a restroom, followed by a hall monitor"
+      },
+      "playUrl": "/web-development/arcade/games/urine-trouble/",
+      "projectUrl": null,
+      "status": "playable-prototype",
+      "supportedDevices": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "controls": {
+        "keyboard": [
+          "Left/Right arrows or A/D: change lane",
+          "Up arrow, W or Space: jump",
+          "P or Escape: pause"
+        ],
+        "pointer": [
+          "Swipe on the canvas",
+          "Optional on-screen controls via the touch-control toggle"
+        ]
+      },
+      "credits": {
+        "developer": "Resistance & Ground",
+        "artists": [],
+        "note": "Individual artwork and music attribution has not been supplied; project attribution is not an artwork license."
+      },
+      "soundtrack": {
+        "type": "procedural-sfx",
+        "tracks": [],
+        "defaultMuted": true,
+        "note": "Web Audio synthesized effects; no independently credited music track identified."
+      },
+      "featured": true,
+      "scoreGameId": "ur-in-trouble",
+      "launchLabel": "Play Game",
+      "launchAriaLabel": "Play Game: Ur In Trouble",
+      "source": {
+        "repository": null,
+        "localProject": "C:/Users/resis/OneDrive/Desktop/UrineTrouble",
+        "deployment": "Bundled static game route in RGWebSite; source folder has no Git metadata."
+      }
+    },
+    {
+      "id": "hat-rack-rhythm",
+      "title": "Hat Rack Rhythm",
+      "description": "Tap the beat. Clear the silk. Don't tip the rack.",
+      "eyebrow": "Independent rhythm game",
+      "artwork": {
+        "src": "/assets/hat-rack-cabaret-branded.jpg",
+        "alt": "Hat Rack Rhythm lettering above a playful black spider, silver hat rack and piano on a burgundy cabaret stage",
+        "width": 1672,
+        "height": 941
+      },
+      "playUrl": "/web-development/arcade/games/hatgame/",
+      "projectUrl": null,
+      "status": "playable",
+      "supportedDevices": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "controls": {
+        "keyboard": [
+          "Native Start, Pause, Restart and Sound buttons",
+          "Enter or Space activates a focused bonus web; primary rhythm hit is pointer-based"
+        ],
+        "pointer": [
+          "Click or tap the spider on the landing beat",
+          "Click or tap growing webs for bonus points"
+        ]
+      },
+      "credits": {
+        "developer": "Resistance & Ground",
+        "artists": [],
+        "note": "No named soundtrack or artwork contributors verified in the bundled game."
+      },
+      "soundtrack": {
+        "type": "procedural-sfx",
+        "tracks": [],
+        "defaultMuted": false,
+        "note": "Synthesized Web Audio tones requested by game interactions; no soundtrack recording identified."
+      },
+      "featured": false,
+      "scoreGameId": "hat-rack-rhythm",
+      "launchLabel": "Play Hat Rack Rhythm",
+      "launchAriaLabel": "Play Hat Rack Rhythm",
+      "source": {
+        "repository": null,
+        "localProject": "C:/Users/resis/OneDrive/Desktop/HatGame",
+        "deployment": "Bundled HTML/CSS/JS in RGWebSite; source folder has no Git metadata."
+      }
+    },
+    {
+      "id": "afterfall",
+      "title": "AfterFall",
+      "description": "A strategy game prototype in development, centered on territory, resources, infrastructure, and diplomacy.",
+      "eyebrow": "Independent strategy game / In development",
+      "artwork": {
+        "src": "/assets/afterFallLogo.png",
+        "alt": "AfterFall title artwork formed from ruined structures with perched ravens",
+        "width": 2172,
+        "height": 724
+      },
+      "playUrl": null,
+      "projectUrl": "/web-development/portfolio/afterfall/",
+      "status": "in-development",
+      "supportedDevices": [],
+      "controls": {
+        "keyboard": [],
+        "pointer": []
+      },
+      "credits": {
+        "developer": "Resistance & Ground",
+        "artists": [],
+        "note": "Named contributors not verified."
+      },
+      "soundtrack": {
+        "type": "unconfirmed",
+        "tracks": [],
+        "defaultMuted": null,
+        "note": "No playable build or soundtrack supplied."
+      },
+      "featured": false,
+      "scoreGameId": null,
+      "launchLabel": "Explore AfterFall",
+      "launchAriaLabel": "Explore AfterFall project",
+      "source": {
+        "repository": null,
+        "localProject": null,
+        "deployment": "Project detail page only; no game launch."
+      }
+    }
+  ]
+}

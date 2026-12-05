@@ -1,0 +1,19 @@
+/* Illustrated caps align with existing physical circles, never change collisions. */
+.pin-cabinet .target-navigation{position:absolute;inset:var(--cabinet-lip);pointer-events:none}
+.physical-game-link{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);display:block;border-radius:0;pointer-events:none;outline:none}
+.physical-game-link img{display:block;width:84%;height:84%;margin:8%;border-radius:0;object-fit:cover;pointer-events:none}
+.physical-game-link[data-game-id="hat-rack-rhythm"] img{object-position:36% center}
+.physical-game-link[data-game-id="ur-in-trouble"] img{object-position:72% center}
+.physical-game-link[data-game-id="afterfall"] img{object-fit:contain;background:#191f29}
+.physical-game-link[data-game-id="bumper-left"] img{object-position:30% center}
+.physical-game-link[data-game-id="bumper-right"] img{object-position:center 25%}
+.physical-game-link[data-game-id^="bumper-"] .physical-game-label{white-space:normal;width:115px;text-align:center}
+@media(max-width:600px){.physical-game-link[data-game-id^="bumper-"] .physical-game-label{width:84px}}
+/* Invisible 44px touch area; original visible cap stays within collision circle. */
+.is-browsable .physical-game-link{pointer-events:auto;cursor:pointer}
+.is-browsable .physical-game-link::before{content:"";position:absolute;width:max(100%,44px);height:max(100%,44px);left:50%;top:50%;transform:translate(-50%,-50%);border-radius:0}
+.physical-game-link.is-activated,.is-browsable .physical-game-link:hover,.physical-game-link:focus-visible{box-shadow:0 0 0 2px #dceaff,0 0 10px #8daef288}
+.physical-game-link:focus-visible::after{content:attr(title);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#10151d;color:#edf3ff;padding:4px 7px;white-space:nowrap;font:11px/1.3 system-ui;z-index:1;border:1px solid #8daef2}
+.target-navigation-hint{font-size:11px;color:#b8c8de;margin:6px 0 0}
+.physical-game-label{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#cddcf2;font:10px/1.4 system-ui;text-shadow:0 1px 2px #000;pointer-events:none}
+@media(max-width:600px){.physical-game-label{font-size:8px}}

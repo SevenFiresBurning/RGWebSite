@@ -1,0 +1,6 @@
+Deferred concept — guitar-headstock pinball
+
+Explore a wooden playfield, tuning machines as bumpers, authentic guitar hardware
+and musical interaction. Preserve the approved mechanics until a separate design
+and implementation pass is authorized. This is a backlog entry only: A6.1 does
+not restore the previously removed headstock or add musical gameplay objectives.

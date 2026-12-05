@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{DatabaseSync}=require('node:sqlite');
 (async()=>{
 const root=path.resolve(__dirname,'..'),db=new DatabaseSync(':memory:');
-for(const file of ['0001_arcade_scores.sql','0002_arcade_wall.sql'])db.exec(fs.readFileSync(path.join(root,'migrations',file),'utf8'));
+for(const file of ['0001_arcade_scores.sql','0002_arcade_wall.sql','0003_pinball_scores.sql'])db.exec(fs.readFileSync(path.join(root,'migrations',file),'utf8'));
 const count=Number(process.argv[2]||0);
 for(let i=0;i<count;i++)db.prepare('INSERT INTO arcade_wall VALUES (?,?,?,?,?)').run('qa-'+i,'QA note '+(i+1)+' — '+['Keep making things.','A longer marker message to check wrapping and paper wear.','See you at the next show.'][i%3],['ink','red','blue','green'][i%4],Date.now()-(i%14)*86400000,'qa');
 const binding={prepare(sql){const bind=(...v)=>{const s=db.prepare(sql);return {first:async()=>s.get(...v),all:async()=>({results:s.all(...v)}),run:async()=>({meta:{changes:s.run(...v).changes}}),execute:async()=>/^SELECT/i.test(sql.trim())?{results:s.all(...v)}:{meta:{changes:s.run(...v).changes}}};};return {...bind(),bind};},async batch(list){db.exec('BEGIN');try{const r=[];for(const s of list)r.push(await s.execute());db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}}};

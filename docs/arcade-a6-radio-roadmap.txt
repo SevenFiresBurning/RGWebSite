@@ -1,0 +1,13 @@
+R&G jukebox and future affiliated radio project
+
+The jukebox remains a limited, regularly refreshed independent-music showcase:
+25 approved tracks maximum; 250,000,000 hosted audio bytes maximum. It is not
+an expanding radio archive. Reuse the approved catalog and artist metadata.
+
+A separate future affiliated radio website may support expanded programming,
+continuous radio, hosted shows, artist interviews, live-streamed performances
+and virtual stage events. It will require its own infrastructure, operating
+budget and applicable recording, composition, broadcast and streaming rights.
+On-demand website playback authorization does not establish radio or live rights.
+
+This is a roadmap only. A6 implements no radio, streaming or virtual stage.

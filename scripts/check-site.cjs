@@ -1,5 +1,7 @@
 const fs=require('fs'),path=require('path'),assert=require('assert'),cp=require('child_process');const root=path.resolve(__dirname,'..'),config=require('../site.config.json');
 cp.execFileSync(process.execPath,[__dirname+'/sync-site.cjs','--check'],{stdio:'inherit'});
+cp.execFileSync(process.execPath,[__dirname+'/check-arcade-directory.cjs'],{stdio:'inherit'});
+cp.execFileSync(process.execPath,[__dirname+'/check-shared-machines.cjs'],{stdio:'inherit'});
 const read=f=>fs.readFileSync(root+'/'+f,'utf8');
 function existsExact(f){let base=root;for(const segment of f.split('/')){assert(fs.readdirSync(base).includes(segment),'Missing/case-mismatched path '+f);base=path.join(base,segment)}return base}
 const files=[...config.pages.map(p=>p.file),...Object.keys(config.redirects)];
@@ -7,10 +9,10 @@ for(const file of files){const s=read(file);const ids=[...s.matchAll(/\bid="([^"
 for(const [,value]of s.matchAll(/(?:href|src|poster)="([^"]+)"/g)){if(/^(https?:|mailto:|data:)/.test(value))continue;const u=new URL(value,'https://local/'+file);let target=decodeURIComponent(u.pathname.slice(1));if(!target||target.endsWith('/'))target+='index.html';existsExact(target);if(u.hash&&target.endsWith('.html')&&!config.redirects[target])assert(read(target).includes(`id="${u.hash.slice(1)}"`),'Missing fragment '+file+' '+value);}
 if(!config.redirects[file]){const p=config.pages.find(p=>p.file===file);assert(s.includes(`href="${config.siteUrl+'/'+file.replace(/index\.html$/,'')}"`),'Canonical '+file);assert(!/Web Development|Selected Projects|Industry Links|Templates|>Production(?:\.|<)/.test(s),'Stale discipline label '+file);assert(s.includes('formspree.io/f/mljdnpzl'),'Missing mailing form '+file);assert(s.includes('rgv4.css'),'Missing shared styles '+file);for(const [,json]of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(json)}
 }
-for(const file of ['app.js','mailing-list.js','legacy-redirect.js','connection-panel.js','webdev/systems.js','scripts/connection-panel.cjs','scripts/article-layout.cjs','scripts/sync-site.cjs'])cp.execFileSync(process.execPath,['--check',root+'/'+file]);
+for(const file of ['app.js','mailing-list.js','legacy-redirect.js','connection-panel.js','webdev/systems.js','scripts/connection-panel.cjs','scripts/article-layout.cjs','scripts/sync-site.cjs','scripts/home-navigation.cjs','home-navigation.js'])cp.execFileSync(process.execPath,['--check',root+'/'+file]);
 for(const page of config.pages.filter(p=>p.article)){
  const html=read(page.file);
- assert(html.includes(read(page.article.content)),'Article body drift '+page.file);
+ assert(html.replace(/\r\n/g,'\n').includes(read(page.article.content).replace(/\r\n/g,'\n')),'Article body drift '+page.file);
  const entities=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>JSON.parse(m[1]));
  assert(entities.some(e=>e['@type']==='Article'&&e.headline===page.title),'Article schema '+page.file);
  assert(html.includes('property="og:type" content="article"'),'Article social type '+page.file);
@@ -36,14 +38,18 @@ for(const page of config.pages){
 }
 for(const rule of read('_redirects').trim().split(/\r?\n/))assert(/^\S+ \S+ 301$/.test(rule),'Invalid Cloudflare redirect '+rule);
 assert(read('contact/index.html').includes('action="https://formspree.io/f/mjykralg"'),'Contact endpoint drift');
-assert.deepEqual(config.navigation,['web-development/index.html','music-media/index.html','about/index.html','contact/index.html'],'Primary service order');
+assert.deepEqual(config.navigation,['web-development/index.html','music-media/index.html','music-media/publishing/index.html','web-development/built-by-rg/index.html','about/index.html','contact/index.html'],'Primary service order');
 const parentOf=file=>config.pages.find(p=>p.file===file).parent;
 assert.equal(parentOf('music-media/artists-collaborations/index.html'),'music-media/index.html');
 assert.equal(parentOf('music-media/artists-collaborations/music/mikes-wilson/index.html'),'music-media/artists-collaborations/index.html');
-assert.equal(parentOf('music-media/publishing/index.html'),'music-media/index.html');
+assert.equal(parentOf('music-media/publishing/index.html'),'index.html');
 assert.equal(parentOf('resources/index.html'),'music-media/publishing/index.html');
-const home=read('index.html'),doors=home.match(/<div class="route-list">([\s\S]*?)<\/div>/)[1];
-assert.deepEqual([...doors.matchAll(/class="route-link" href="([^"]+)"/g)].map(m=>m[1]),['/web-development/','/music-media/','/music-media/publishing/'],'Homepage service destinations');
+assert.equal(parentOf('web-development/built-by-rg/index.html'),'index.html');
+for(const file of ['music-media/publishing/index.html','web-development/built-by-rg/index.html'])assert(!config.pages.find(p=>p.file===file).navigationParent,'Content hierarchy must drive navigation');
+for(const id of ['catalog','publishing-services','education-resources'])assert(read('music-media/publishing/index.html').includes('id="'+id+'"'),'Missing publishing branch '+id);
+const home=read('index.html');
+assert(!home.includes('class="visitor-routing"'),'Retired homepage service section remains');
+assert.deepEqual([...home.matchAll(/data-home-destination="(?:web|music|publishing|built)" href="([^"]+)"/g)].map(m=>m[1]),['/web-development/','/music-media/','/music-media/publishing/','/web-development/built-by-rg/'],'Homepage navigation destinations');
 const cards=home.match(/<div class="evidence-grid evidence-grid--two">([\s\S]*?)<\/div>/)[1];
 assert.deepEqual([...cards.matchAll(/<h3>(.*?)<\/h3>/g)].map(m=>m[1]),['What Is Music Publishing?','Mike’s Wilson'],'Homepage evidence order');
 assert(!read('web-development/index.html').includes('yeschef-heading'),'Removed service-page YesChef feature remains');
@@ -70,13 +76,13 @@ assert.equal((read('resources/index.html').match(/class="article-card"/g)||[]).l
 assert(!read('resources/index.html').includes('Explore Articles'),'Redundant Resources gateway');
 for(const page of config.pages){
  const html=read(page.file);
- assert.equal((html.match(/class="patch-panel"/g)||[]).length,1,'Missing or duplicated shared connection panel '+page.file);
- assert.equal((html.match(/class="patch-port"/g)||[]).length,6,'Connection port count '+page.file);
- assert.equal((html.match(/class="patch-switch"/g)||[]).length,6,'Momentary contact count '+page.file);
+ assert.equal((html.match(/class="patch-panel(?: support-panel)?"/g)||[]).length,1,'Missing or duplicated shared connection panel '+page.file);
+ assert.equal((html.match(/class="patch-port"/g)||[]).length,3,'Connection port count '+page.file);
+ assert.equal((html.match(/class="patch-switch"/g)||[]).length,3,'Momentary contact count '+page.file);
  const panel=html.match(/<!-- rg:connections -->([\s\S]*?)<!-- \/rg:connections -->/)[1];
  assert(!/<button|aria-pressed|role="switch"/.test(panel),'Connections must remain normal links '+page.file);
- assert(panel.includes('class="patch-conductor"')&&panel.includes('class="patch-signal"'),'Continuous current layer missing '+page.file);
- if(page.file==='index.html')assert(/<div class="ground-rule"[\s\S]*?<\/section><!-- rg:connections -->/.test(html),'Homepage panel must follow the existing hero ground rule');
+ if(page.file!=='index.html')assert(panel.includes('class="patch-conductor"')&&panel.includes('class="patch-signal"'),'Continuous current layer missing '+page.file);
+ if(page.file==='index.html')assert(html.includes('class="home-support-slot"><!-- rg:home-support --><!-- rg:connections -->'),'Homepage support panel must remain in its utility slot');
  else assert(html.includes('<!-- /rg:component-start --><!-- rg:connections -->'),'Panel must immediately follow the unchanged top component line '+page.file);
  assert(html.indexOf('<!-- rg:connections -->')<html.indexOf('</main>'),'Panel remains in footer '+page.file);
  for(const group of config.connections)for(const port of group.ports)assert(html.includes(`href="${port.href}" target="_blank" rel="noopener noreferrer"`),'Connection destination drift '+page.file+' '+port.label);

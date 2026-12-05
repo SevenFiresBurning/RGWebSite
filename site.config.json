@@ -10,8 +10,29 @@
     {
       "file": "music-media/index.html",
       "title": "Music & Media",
-      "description": "Recording, production, collaboration, and the work behind getting music into the world.",
-      "parent": "index.html"
+      "description": "Music production, recording, editing, video, promotional media and independent artistic collaborations from Resistance & Ground.",
+      "parent": "index.html",
+      "navigationLinks": [
+        {
+          "title": "Artists & Collaborations",
+          "file": "music-media/artists-collaborations/index.html"
+        },
+        {
+          "title": "Music and media production",
+          "file": "music-media/index.html",
+          "fragment": "music-services"
+        },
+        {
+          "title": "Artist promotion",
+          "file": "music-media/index.html",
+          "fragment": "artist-promotion"
+        },
+        {
+          "title": "Creative projects",
+          "file": "music-media/index.html",
+          "fragment": "creative-projects"
+        }
+      ]
     },
     {
       "file": "music-media/artists-collaborations/index.html",
@@ -28,21 +49,79 @@
     },
     {
       "file": "music-media/publishing/index.html",
-      "title": "Publishing",
-      "description": "Artist education, creative ownership, and plain-language publishing support from Resistance & Ground.",
-      "parent": "music-media/index.html"
+      "title": "Publishing & Artist Services",
+      "description": "R&G Publishing, the publishing division of Resistance & Ground: composition catalogs, publishing services, and artist education and resources.",
+      "parent": "index.html",
+      "navigationLinks": [
+        {
+          "title": "Catalog",
+          "file": "music-media/publishing/index.html",
+          "fragment": "catalog"
+        },
+        {
+          "title": "Publishing Services",
+          "file": "music-media/publishing/index.html",
+          "fragment": "publishing-services"
+        },
+        {
+          "title": "Education & Resources",
+          "file": "resources/index.html"
+        }
+      ]
     },
     {
       "file": "web-development/index.html",
       "title": "Web & Systems",
-      "description": "Client websites and practical digital tools built around real needs by Resistance & Ground.",
-      "parent": "index.html"
+      "description": "Website design, maintenance, custom applications and practical business systems from Resistance & Ground. Digital infrastructure built around real needs.",
+      "parent": "index.html",
+      "navigationLinks": [
+        {
+          "title": "Website development",
+          "file": "web-development/index.html",
+          "fragment": "website-development"
+        },
+        {
+          "title": "Business systems",
+          "file": "web-development/index.html",
+          "fragment": "business-systems"
+        },
+        {
+          "title": "Applications and automation",
+          "file": "web-development/index.html",
+          "fragment": "applications-automation"
+        },
+        {
+          "title": "Interactive and game development",
+          "file": "web-development/index.html",
+          "fragment": "interactive-development"
+        },
+        {
+          "title": "Other technical services",
+          "file": "web-development/index.html",
+          "fragment": "technical-services"
+        }
+      ]
     },
     {
       "file": "web-development/built-by-rg/index.html",
       "title": "Built by R&G",
-      "description": "Practical commercial websites and playful interactive projects built by Resistance & Ground.",
-      "parent": "web-development/index.html"
+      "description": "Original products, applications, games and experiences from Resistance & Ground. Explore Market and Arcade, including YesChef and games in development.",
+      "parent": "index.html",
+      "navigationLinks": [
+        {
+          "title": "Arcade",
+          "file": "web-development/built-by-rg/arcade/index.html"
+        },
+        {
+          "title": "Market",
+          "file": "web-development/built-by-rg/market/index.html"
+        },
+        {
+          "title": "Original applications, products and projects",
+          "file": "web-development/built-by-rg/index.html",
+          "fragment": "original-projects"
+        }
+      ]
     },
     {
       "file": "web-development/built-by-rg/market/index.html",
@@ -188,6 +267,8 @@
   "navigation": [
     "web-development/index.html",
     "music-media/index.html",
+    "music-media/publishing/index.html",
+    "web-development/built-by-rg/index.html",
     "about/index.html",
     "contact/index.html"
   ],

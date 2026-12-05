@@ -1,0 +1,5 @@
+export function createDestinations(host,games,onLeave){
+ host.replaceChildren();const rows=new Map();
+ for(const game of games){const row=document.createElement('article'),link=document.createElement('a'),status=document.createElement('p');row.dataset.gameId=game.id;link.href=game.playUrl||game.projectUrl;link.textContent=game.playUrl?'Play '+game.title:'Explore '+game.title;status.textContent=game.playUrl?'Available independently of pinball.':'In development — project information, not a playable game.';link.addEventListener('click',()=>onLeave?.());row.append(link,status);host.append(row);rows.set(game.id,row);}
+ return {hit(id){const row=rows.get(id);if(row){row.classList.add('is-hit');row.querySelector('p').textContent=id==='afterfall'?'Target hit — AfterFall project information is available below.':'Target hit — choose the game link when you want to leave pinball.';}},reset(){for(const game of games){const row=rows.get(game.id);row.classList.remove('is-hit');row.querySelector('p').textContent=game.playUrl?'Available independently of pinball.':'In development — project information, not a playable game.';}}};
+}

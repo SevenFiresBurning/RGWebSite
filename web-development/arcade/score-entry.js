@@ -17,6 +17,7 @@
   }, true);
   const form = dialog.querySelector('form'), input = form.elements.initials, status = dialog.querySelector('#entry-status');
   document.addEventListener('rg:game-ended', async event => {
+    if ((event.detail.game && event.detail.game !== game) || dialog.open || pending !== null) return;
     const score = event.detail.score;
     if (!await window.RGArcadeStore.qualifies(game, score)) return;
     submissionId = crypto.randomUUID();
@@ -26,7 +27,7 @@
     dialog.showModal(); input.focus();
   });
   dialog.querySelector('#skip-score').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => { pending = null; document.querySelector('#startButton, #again')?.focus(); });
+  dialog.addEventListener('close', () => { pending = null; document.querySelector('#startButton, #again, #pin-restart')?.focus(); });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (pending === null) return;
@@ -37,6 +38,6 @@
     catch (error) { status.textContent = error.message; submit.disabled = false; return; }
     submit.disabled = false;
     status.textContent = result.ok ? 'Saved! Your public rank is #'+result.rank+'. See High Scores in Arcade.' : 'Score was not saved. Please try again.';
-    if (result.ok) { pending = null; input.hidden = true; form.querySelector('[type=submit]').hidden = true; dialog.querySelector('#skip-score').textContent = 'Back to game'; dialog.querySelector('#skip-score').focus(); }
+    if (result.ok) { pending = null; input.hidden = true; form.querySelector('[type=submit]').hidden = true; dialog.querySelector('#skip-score').textContent = 'Back to game'; dialog.querySelector('#skip-score').focus(); document.dispatchEvent(new CustomEvent('rg:score-saved',{detail:{game}})); }
   });
 })();
