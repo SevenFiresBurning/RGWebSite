@@ -13,7 +13,7 @@ export function mountJukebox(host,tracks,{demo=false,id='rg-jukebox',initialStat
  <div class="volume-control"><label for="${id}-volume">Volume</label><input id="${id}-volume" class="volume" type="range" min="0" max="100" value="65"><button class="mute" type="button" aria-pressed="false">Mute</button></div>
  <p class="playback-status" role="status" aria-live="polite">Choose a title strip or press Play.</p>
  <details class="song-selector"><summary>Choose a record <span class="catalog-count">${tracks.length} selections</span></summary><ol class="song-strips"></ol><div class="catalog-pages"><button type="button" class="catalog-prev" aria-label="Previous selection page">‹</button><span class="catalog-page"></span><button type="button" class="catalog-next" aria-label="Next selection page">›</button></div></details></div>
- <div class="jukebox-speaker" aria-hidden="true"><div class="speaker-lines"></div><img src="/assets/logo.jpg" alt=""><span>R&amp;G · FREE PLAY</span></div>
+ <div class="jukebox-speaker" aria-hidden="true"><div class="speaker-lines"></div><span>R&amp;G · FREE PLAY</span></div>
  <audio preload="none"></audio>
  <dialog class="artist-dialog" id="${id}-artist" aria-labelledby="${id}-artist-title"><button type="button" class="artist-close">Close ×</button><h2 id="${id}-artist-title" tabindex="-1">Artist information</h2><div class="artist-content"></div><button type="button" class="artist-done">Back to the record</button></dialog></section>`;
  const root=host.querySelector('.jukebox'),audio=root.querySelector('audio'),dialog=root.querySelector('dialog'),progress=root.querySelector('.playback-progress'),status=root.querySelector('.playback-status');

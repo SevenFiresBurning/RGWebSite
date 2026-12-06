@@ -106,3 +106,80 @@ body:has(.arcade-room) .page-component-line:not(.page-component-line--end){margi
  .is-header-jukebox .machine-mini-controls{max-width:100%;margin-top:6px}
 }
 @media(prefers-reduced-motion:reduce){.arcade-room *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Keep the cabinet dominant; supporting machines occupy compact side bays. */
+@media(min-width:1200px){
+ .arcade-room{grid-template-columns:minmax(180px,1fr) minmax(0,718px) minmax(180px,1fr);gap:24px}
+ .arcade-pinball{justify-self:center}
+ body:has(.arcade-room) .arcade-heading>.patch-panel{width:360px;padding:6px 18px 12px}
+ body:has(.arcade-room) .patch-port{min-height:44px;gap:3px}
+ body:has(.arcade-room) .patch-group ul{gap:16px}
+ .arcade-room .machine-unit--jukebox.is-header-jukebox{max-width:260px}
+ .arcade-room .machine-unit--changer.is-header-changer{width:180px}
+ .arcade-room .is-header-changer .change-station{--change-width:180px}
+ .arcade-room .arcade-feature h2{font-size:21px}
+ .arcade-room .machine-heading{margin-bottom:6px}
+}
+@container(min-width:180px){
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .jukebox{--record-diameter:clamp(82px,40cqw,110px);--deck-height:calc(var(--record-diameter) + 20px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(48px,1fr);gap:6px;width:100%;padding:8px;border-width:3px;border-radius:16px 16px 5px 5px}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .jukebox-crown{grid-column:1/-1;padding:0}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .jukebox-crown h2{font-size:14px;margin:2px 0}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .jukebox-glass{grid-column:1;grid-row:2;padding:2px;border-width:3px;border-radius:8px}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .mechanism-bed{min-height:var(--deck-height);border-radius:5px}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .turntable{width:var(--record-diameter);height:var(--record-diameter);left:calc(50% - var(--record-diameter)/2 - 4px);top:6px}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .record-info{width:calc(var(--record-diameter)*.34);height:calc(var(--record-diameter)*.34);left:33%;top:33%;padding:3px;gap:1px}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .record-title{font-size:6px}.arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .record-artist,.arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .record-info small{font-size:4px}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .tonearm{width:calc(var(--record-diameter)*.36);height:calc(var(--record-diameter)*.76);right:0;top:5px}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .jukebox-speaker{grid-column:2;grid-row:2;height:calc(var(--deck-height) + 8px);margin:0;border-width:3px;border-radius:4px}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .jukebox-speaker img{width:25px;height:25px;left:calc(50% - 12.5px);top:calc(50% - 12.5px)}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .jukebox-console{grid-column:1/-1}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .jukebox-speaker>span{font-size:5px;bottom:5px}
+ .arcade-room .is-header-jukebox:is(.is-collapsed,:not(.is-collapsed)) .machine-mini-controls{max-width:100%}
+}
+@media(min-width:1200px){
+ .arcade-pinball .start-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:8px;margin-bottom:8px}
+ .arcade-pinball .start-panel button{margin:0;min-height:44px}
+ .arcade-pinball .start-panel p:empty{display:none}
+ .arcade-room .is-header-jukebox .jukebox-console{max-height:260px;overflow-y:auto;scrollbar-gutter:stable}
+}
+/* The feed shares the breadcrumb band instead of consuming a separate row. */
+@media(min-width:600px){
+ body:has(.arcade-room) .page-component-line:not(.page-component-line--end){height:0;min-height:0;padding:0;margin:0;overflow:hidden}
+ body:has(.arcade-room) .arcade-layout--assembled>.arcade-heading{margin-top:8px}
+}
+@media(min-width:1200px){
+ body:has(.arcade-room) .arcade-heading>.patch-panel{width:320px;padding:5px 14px 10px}
+ body:has(.arcade-room) .patch-group ul{gap:10px}
+ body:has(.arcade-room) .patch-label{font-size:11px}
+}
+.arcade-heading h1{font-size:clamp(64px,6vw,88px);line-height:1.05}
+.arcade-room-logo{display:flex;align-items:center;gap:12px;justify-self:end;font-size:13px;line-height:1.25;text-decoration:none;letter-spacing:.06em;color:var(--text,#eee)}
+.arcade-room-logo .brand-mark{font-size:54px;color:#7398ff}
+.arcade-pinball .machine{scroll-margin-top:120px}
+@media(min-width:1200px){
+ .arcade-room-logo{position:absolute;right:36px;width:180px;min-height:85px}
+ .arcade-layout--assembled>.arcade-heading{min-height:150px!important}
+}
+@media(max-width:1199px){.arcade-room-logo{margin:10px 0 10px auto;width:max-content}.arcade-heading h1{font-size:64px}}
+body:has(.arcade-room) .arcade-heading h1{font-size:clamp(64px,6vw,88px)!important;line-height:1.05}
+.arcade-pinball .machine{scroll-margin-top:16px}
+/* Original brand image becomes a quiet, noninteractive room watermark. */
+body:has(.arcade-room) main{isolation:isolate}
+.arcade-room-logo{position:absolute!important;right:24px;top:100px;width:min(718px,60vw)!important;height:auto;aspect-ratio:1;min-height:0!important;margin:0!important;object-fit:contain;filter:invert(1);mix-blend-mode:screen;opacity:.085;pointer-events:none;z-index:-1}
+.arcade-room{background:transparent}
+@media(min-width:1200px){
+ .arcade-layout--assembled>.arcade-heading{padding-left:var(--arcade-title-left,280px);grid-template-columns:minmax(0,1fr);padding-right:0}
+ body:has(.arcade-room) .arcade-heading h1{font-size:clamp(60px,4.5vw,78px)!important}
+ body:has(.arcade-room) .arcade-heading>.patch-panel{width:280px}
+ .arcade-room .machine-unit--jukebox.is-header-jukebox{max-width:220px}
+}
+@media(max-width:1199px){.arcade-room-logo{width:min(600px,80vw)!important;right:12px;top:180px}}
+/* Rankings no longer stretch the game row and leave a gap before Browse Games. */
+@media(min-width:1200px){
+ .arcade-community>[aria-labelledby="scores-heading"]{grid-row:1/3}
+ .arcade-directory{align-self:start;margin-top:0}
+ .arcade-heading>.plain-link{margin-top:0}
+}
+@media(max-width:1199px){.arcade-community>[aria-labelledby="wall-heading"]{scroll-margin-top:30px}}
+/* Align the breadcrumb/feed row with the left-hand Arcade bay. */
+body:has(.arcade-room) .breadcrumbs{margin-left:12px;margin-right:12px}
+@media(max-width:899px){body:has(.arcade-room) .breadcrumbs{margin-left:0;margin-right:0}}

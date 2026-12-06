@@ -9,7 +9,7 @@ export class HeldControls {
 export function bindInput(root,callbacks,environment={window,document}){
  const {window:windowHost,document:documentHost}=environment;
  const abort=new AbortController(),options={signal:abort.signal},held=new HeldControls(callbacks.change);
- const keys={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',' ':'plunger'};
+ const keys={ArrowLeft:'left',ArrowRight:'right',' ':'plunger'};
  const listen=(host,type,fn)=>host.addEventListener(type,fn,options);
  for(const button of root.querySelectorAll('[data-hold]')){
   const action=button.dataset.hold;
@@ -26,7 +26,7 @@ export function bindInput(root,callbacks,environment={window,document}){
   if(!root.contains(documentHost.activeElement)||event.target.closest('input,textarea,select,a,summary'))return;
   if(['p','P','Escape'].includes(event.key)){event.preventDefault();if(!event.repeat)callbacks.pause();return;}
   if(event.target.closest('button')&&[' ','Enter'].includes(event.key))return;
-  const action=keys[event.key];if(!action)return;event.preventDefault();if(!event.repeat)held.set('key:'+event.code,action,true);
+  const action=event.code==='ShiftLeft'?'left':event.code==='ShiftRight'?'right':keys[event.key];if(!action)return;event.preventDefault();if(!event.repeat)held.set('key:'+event.code,action,true);
  });
  listen(windowHost,'keyup',event=>{const source='key:'+event.code,action=held.sources.get(source);if(action){event.preventDefault();held.set(source,action,false);}});
  listen(root,'focusout',event=>{if(!root.contains(event.relatedTarget)){held.clear();callbacks.interrupted('focus');}});

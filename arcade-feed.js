@@ -3,6 +3,7 @@ const host=document.querySelector('main'),panel=host.querySelector('.patch-panel
 // Share the compact header band instead of reserving a separate row for Follow.
 host.querySelector('.arcade-heading').append(panel);
 const heading=host.querySelector('.arcade-heading'),jukebox=host.querySelector('.machine-unit--jukebox'),changer=host.querySelector('.machine-unit--changer'),scores=host.querySelector('[aria-labelledby="scores-heading"]'),wall=host.querySelector('[aria-labelledby="wall-heading"]');
+const roomLogo=document.createElement('img');roomLogo.src='/assets/logo.jpg';roomLogo.alt='';roomLogo.setAttribute('aria-hidden','true');roomLogo.classList.add('arcade-room-logo');host.append(roomLogo);
 const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
 svg.classList.add('arcade-feed');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
 for(const name of ['arcade-feed-trace','arcade-feed-current']){const path=document.createElementNS(ns,'path');path.setAttribute('class',name);path.setAttribute('pathLength','1000');svg.append(path);}
@@ -17,19 +18,24 @@ host.append(svg);line.classList.add('arcade-feed-source');
 function draw(){
  if(innerWidth>=1200){
   const origin=host.getBoundingClientRect(),band=heading.getBoundingClientRect();
-  panel.classList.add('is-header-follow');panel.style.left=(origin.width-panel.getBoundingClientRect().width)/2+'px';panel.style.top=band.top-origin.top+'px';
+  panel.classList.add('is-header-follow');panel.style.left=(origin.width-panel.getBoundingClientRect().width)/2+50+'px';panel.style.top=band.top-origin.top+'px';
+  roomLogo.style.top=band.top-origin.top+'px';
   const follow=panel.getBoundingClientRect();
   const room=host.querySelector('.arcade-room'),roomBox=room.getBoundingClientRect(),roomStyle=getComputedStyle(room);
-  const left=host.querySelector('.arcade-pinball').getBoundingClientRect().left-12;
-  const changerWidth=innerWidth>=1600?280:224;
+  const left=roomBox.left+parseFloat(roomStyle.paddingLeft);
+  const changerWidth=180;
   const changerLeft=roomBox.right-origin.left-parseFloat(roomStyle.paddingRight)-changerWidth;
   jukebox.classList.add('is-header-jukebox');
-  jukebox.style.left=left-origin.left+'px';jukebox.style.top=band.top-origin.top+144+'px';
-  jukebox.style.width=Math.max(160,Math.min(jukebox.classList.contains('is-collapsed')?780:820,changerLeft-(left-origin.left)-24))+'px';
-  heading.style.minHeight=jukebox.offsetHeight+164+'px';
+  jukebox.style.left=left-origin.left+'px';jukebox.style.top=roomBox.top-origin.top+parseFloat(roomStyle.paddingTop)+'px';
+  jukebox.style.width=Math.min(220,parseFloat(roomStyle.gridTemplateColumns))+'px';
+  heading.style.setProperty('--arcade-title-left',left-origin.left+jukebox.getBoundingClientRect().width+24+'px');
+  const cabinetTop=machine.getBoundingClientRect().top-origin.top;
+  const jukeboxInset=(jukebox.querySelector('.jukebox')?.getBoundingClientRect().top??jukebox.getBoundingClientRect().top)-jukebox.getBoundingClientRect().top;
+  jukebox.style.top=band.top-origin.top+'px';
+  heading.style.minHeight='120px';
   wall.classList.add('is-header-wall');wall.style.left=roomBox.left-origin.left+parseFloat(roomStyle.paddingLeft)+'px';
-  wall.style.top=heading.querySelector('.plain-link').getBoundingClientRect().bottom-origin.top+12+'px';
-  wall.style.width=parseFloat(roomStyle.gridTemplateColumns)+'px';
+  wall.style.top=jukebox.getBoundingClientRect().bottom-origin.top+56+'px';
+  wall.style.width=Math.min(260,parseFloat(roomStyle.gridTemplateColumns))+'px';
   const pinballRight=machine.getBoundingClientRect().right-origin.left;
   // Keep the upper-right placement only when the cabinet has real clearance.
   // Otherwise the existing right-hand grid column owns the changer's placement.
@@ -37,8 +43,9 @@ function draw(){
   changer.classList.toggle('is-header-changer',fitsBesidePinball);changer.style.marginTop='0px';
   if(fitsBesidePinball){changer.style.left=changerLeft+'px';changer.style.top=band.top-origin.top+'px';changer.style.width=changerWidth+'px';changer.style.setProperty('--arcade-changer-width',changerWidth+'px');}
   else{for(const property of ['left','top','width','--arcade-changer-width'])changer.style.removeProperty(property);}
-  scores.style.marginTop=Math.max(0,changer.getBoundingClientRect().bottom-room.getBoundingClientRect().top-parseFloat(roomStyle.paddingTop)+48)+'px';
+  scores.style.marginTop=Math.max(0,changer.getBoundingClientRect().bottom-room.getBoundingClientRect().top-parseFloat(roomStyle.paddingTop)+24)+'px';
  }else{
+  roomLogo.style.removeProperty('top');heading.style.removeProperty('--arcade-title-left');
   panel.classList.remove('is-header-follow');panel.style.removeProperty('left');panel.style.removeProperty('top');
   jukebox.classList.remove('is-header-jukebox');jukebox.style.removeProperty('left');jukebox.style.removeProperty('top');jukebox.style.removeProperty('width');heading.style.removeProperty('min-height');changer.classList.remove('is-header-changer');for(const property of ['margin-top','left','top','width','--arcade-changer-width'])changer.style.removeProperty(property);
   wall.classList.remove('is-header-wall');for(const property of ['left','top','width'])wall.style.removeProperty(property);
@@ -46,7 +53,9 @@ function draw(){
  }
  const base=host.getBoundingClientRect(),source=line.querySelector('svg').getBoundingClientRect(),box=panel.getBoundingClientRect(),cab=machine.getBoundingClientRect();
  const sockets=[...panel.querySelectorAll('.patch-socket')].map(e=>e.getBoundingClientRect());if(!sockets.length)return;
- const x=source.left-base.left,y=source.top-base.top+12,w=source.width,end=x+w-16;
+ const crumb=host.querySelector('.breadcrumbs li:last-child').getBoundingClientRect();
+ const inlineCircuit=innerWidth>=600;
+ const x=inlineCircuit?crumb.right-base.left+24:source.left-base.left,y=inlineCircuit?(crumb.top+crumb.bottom)/2-base.top:source.top-base.top+12;
  const resistor='l4 -5 8 10 8 -10 8 10 4 -5';
  // Original first two symbols retain their CSS-pixel size; the third sits at right.
  const jukeBox=jukebox.getBoundingClientRect(),exit=Math.min(base.width-6,Math.max(cab.right-base.left+10,innerWidth>=1200?jukeBox.right-base.left+12:0));
