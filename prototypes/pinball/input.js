@@ -12,8 +12,13 @@ export function bindInput(root,callbacks,environment={window,document}){
  const keys={ArrowLeft:'left',ArrowRight:'right',' ':'plunger'};
  const listen=(host,type,fn,capture=false)=>host.addEventListener(type,fn,{...options,capture});
  for(const button of root.querySelectorAll('[data-hold]')){
-  const action=button.dataset.hold;let keyboardClick=false;
-  listen(button,'pointerdown',event=>{if(event.button!==0)return;event.preventDefault();button.focus({preventScroll:true});button.setPointerCapture(event.pointerId);held.set('pointer:'+event.pointerId,action,true);});
+  const action=button.dataset.hold;let keyboardClick=false,pull=null;
+  if(button.dataset.swipe==='true'){
+   listen(button,'pointerdown',event=>{if(event.button!==0||button.disabled)return;event.preventDefault();button.focus({preventScroll:true});button.setPointerCapture(event.pointerId);pull={id:event.pointerId,y:event.clientY,value:0};callbacks.pull?.(0);});
+   listen(button,'pointermove',event=>{if(!pull||pull.id!==event.pointerId)return;pull.value=Math.max(0,Math.min(1,(event.clientY-pull.y)/80));callbacks.pull?.(pull.value);});
+   for(const type of ['pointerup','pointercancel','lostpointercapture'])listen(button,type,event=>{if(!pull||pull.id!==event.pointerId)return;const value=pull.value;pull=null;if(type==='pointerup'&&value>=.1){callbacks.pull?.(value);callbacks.change(action,false,false);}else callbacks.change(action,false,true);callbacks.pull?.(null);});
+  }
+  listen(button,'pointerdown',event=>{if(button.dataset.swipe==='true'||event.button!==0)return;event.preventDefault();button.focus({preventScroll:true});button.setPointerCapture(event.pointerId);held.set('pointer:'+event.pointerId,action,true);});
   const release=event=>held.set('pointer:'+event.pointerId,action,false,event.type!=='pointerup');
   for(const type of ['pointerup','pointercancel','lostpointercapture'])listen(button,type,release);
   listen(button,'keydown',event=>{if(![' ','Enter'].includes(event.key))return;event.preventDefault();event.stopPropagation();keyboardClick=true;if(!event.repeat)held.set('button:'+action+event.key,action,true);});
@@ -39,7 +44,7 @@ export function bindInput(root,callbacks,environment={window,document}){
  listen(windowHost,'pointermove',event=>{if(event.pointerType&&event.pointerType!=='mouse'||event.buttons!==0)return;const id='pointer:'+event.pointerId,action=held.sources.get(id);if(action)held.set(id,action,false,true);});
  listen(root,'focusout',event=>{if(!root.contains(event.relatedTarget)){held.clear();callbacks.interrupted('focus');}});
  listen(windowHost,'blur',()=>{held.clear();callbacks.interrupted('window');});
- return {held,clear:()=>held.clear(),destroy(){for(const timer of timers)clearTimeout(timer);timers.clear();held.clear();abort.abort();}};
+ return {held,clear:()=>held.clear(),destroy(){for(const timer of timers)clearTimeout(timer);timers.clear();held.clear();callbacks.pull?.(null);abort.abort();}};
 }
 
 export function bindVisibility(documentHost,onHidden,signal){documentHost.addEventListener('visibilitychange',()=>{if(documentHost.hidden)onHidden();},{signal});}

@@ -49,6 +49,16 @@ test('Bound pointer handlers support two fingers, capture release and interrupte
  documentHost.activeElement={};const outside=send(windowHost,'keydown',{key:' ',code:'Space',repeat:false});assert(!outside.defaultPrevented);assert(!input.held.value.plunger);
  documentHost.activeElement=rootHost;send(windowHost,'keydown',{key:'Escape',code:'Escape',repeat:false});assert.equal(pauses,1);input.destroy();send(windowHost,'keydown',{key:'Shift',code:'ShiftLeft',repeat:false});assert(!input.held.value.left);
 });
+test('Swipe launcher uses pull distance, ignores taps and cancels safely',()=>{
+ const windowHost=new EventTarget(),documentHost={activeElement:null},root=new EventTarget(),button=new EventTarget(),changes=[],pulls=[];
+ button.dataset={hold:'plunger',swipe:'true'};button.focus=()=>documentHost.activeElement=button;button.setPointerCapture=()=>{};button.closest=()=>button;
+ root.querySelectorAll=()=>[button];root.contains=e=>e===button||e===root;
+ const input=bindInput(root,{change:(...e)=>changes.push(e),pull:v=>pulls.push(v),pause(){},interrupted(){}},{window:windowHost,document:documentHost});
+ const send=(type,y)=>{const e=new Event(type,{cancelable:true});Object.assign(e,{button:0,pointerId:1,pointerType:'touch',clientY:y});button.dispatchEvent(e);};
+ send('pointerdown',100);send('pointerup',100);assert.deepEqual(changes.pop(),['plunger',false,true]);
+ send('pointerdown',100);send('pointermove',140);assert.equal(pulls.at(-1),.5);send('pointerup',140);assert.deepEqual(changes.pop(),['plunger',false,false]);assert.equal(pulls.at(-1),null);
+ send('pointerdown',100);send('pointermove',220);assert.equal(pulls.at(-1),1);send('pointercancel',220);assert.deepEqual(changes.pop(),['plunger',false,true]);input.destroy();
+});
 test('Hidden-tab lifecycle pauses and never automatically resumes',()=>{const host=new EventTarget(),abort=new AbortController();let pauses=0;host.hidden=false;bindVisibility(host,()=>pauses++,abort.signal);host.dispatchEvent(new Event('visibilitychange'));assert.equal(pauses,0);host.hidden=true;host.dispatchEvent(new Event('visibilitychange'));assert.equal(pauses,1);host.hidden=false;host.dispatchEvent(new Event('visibilitychange'));assert.equal(pauses,1);abort.abort();host.hidden=true;host.dispatchEvent(new Event('visibilitychange'));assert.equal(pauses,1);});
 test('Prototype never submits scores or navigates on collision; engine remains lazy',()=>{const source=f=>fs.readFileSync(root+'/prototypes/pinball/'+f,'utf8');for(const f of ['physics.js','state.js','scoring.js'])assert(!/window|location|fetch\(|document/.test(source(f)));assert(!source('entry.js').includes("import {createGame}"));assert(source('entry.js').includes("import('./game.js')"));for(const f of fs.readdirSync(root+'/prototypes/pinball').filter(f=>f.endsWith('.js')))assert(!source(f).includes('/api/arcade/'));});
 let benchmarkState=createState();launch(benchmarkState,1);for(let i=0;i<1200;i++){if(benchmarkState.mode==='over')benchmarkState=createState();if(benchmarkState.mode!=='playing')launch(benchmarkState,1);step(benchmarkState,idle);}
