@@ -22,11 +22,11 @@ function arrange(){
  e.style.setProperty('--object-y',y+'px');placed.push({id,x,y,w:ew,h:height});
  }
  const lowerClearance=mobile?380*Math.min(1,width/600):360;
- field.style.height=Math.max(mobile?0:1500,...placed.map(p=>p.y+p.h+lowerClearance))+'px';field.classList.add('is-positioned');drawTrack();drawWires();drawDebug();
+ field.dataset.playfieldHeight=Math.ceil(Math.max(mobile?0:1500,...placed.map(p=>p.y+p.h+lowerClearance)));field.style.height=(Number(field.dataset.playfieldHeight)+Number(field.dataset.dockHeight||0))+'px';field.classList.add('is-positioned');drawTrack();drawWires();drawDebug();
  }finally{arranging=false;}
 }
 function queueLayout(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;engine?.pause('Layout changed. Resume after geometry is rebuilt.');arrange();engine?.rebuild();drawDebug();});}
-function drawTrack(){const svg=field.querySelector('.full-launch-track');svg.setAttribute('viewBox',`0 0 ${field.clientWidth} ${field.clientHeight}`);svg.querySelector('path').setAttribute('d',launchTrackPaths(field.clientWidth,field.clientHeight));}
+function drawTrack(){const svg=field.querySelector('.full-launch-track');svg.setAttribute('viewBox',`0 0 ${field.clientWidth} ${field.clientHeight}`);svg.querySelector('path').setAttribute('d',launchTrackPaths(field.clientWidth,Number(field.dataset.playfieldHeight)||field.clientHeight));}
 function drawWires(){
  const base=field.getBoundingClientRect(),sx=1000/field.clientWidth,sy=1800/field.clientHeight;
  const b=id=>{const r=field.querySelector('[data-object="'+id+'"]').getBoundingClientRect();return {l:(r.left-base.left-field.clientLeft)*sx,r:(r.right-base.left-field.clientLeft)*sx,t:(r.top-base.top-field.clientTop)*sy,b:(r.bottom-base.top-field.clientTop)*sy};};
@@ -48,7 +48,7 @@ function drawDebug(){
 }
 field.classList.add('is-positioned');arrange();
 const observer=new ResizeObserver(queueLayout);for(const item of field.querySelectorAll('[data-object]'))observer.observe(item);window.addEventListener('resize',queueLayout,{passive:true});window.visualViewport?.addEventListener('resize',queueLayout,{passive:true});document.fonts?.ready.then(queueLayout);for(const img of field.querySelectorAll('img'))if(!img.complete)img.addEventListener('load',queueLayout,{once:true});
-play.addEventListener('click',async()=>{play.disabled=true;try{loading??=import('./runtime.js');const {createArcadeGame}=await loading;engine??=createArcadeGame(field,{status,onExit(){play.disabled=false;play.focus({preventScroll:true});}});window.rgArcadeDiagnostics=()=>engine.diagnostics();engine.start();drawDebug();}catch(error){status.textContent='Pinball could not load. All Arcade browsing features remain available.';play.disabled=false;console.error(error);}});
+play.addEventListener('click',async()=>{play.disabled=true;try{loading??=import('./runtime.js?v=swipe-dock-20261207-2');const {createArcadeGame}=await loading;engine??=createArcadeGame(field,{status,onExit(){play.disabled=false;play.focus({preventScroll:true});}});window.rgArcadeDiagnostics=()=>engine.diagnostics();engine.start();drawDebug();}catch(error){status.textContent='Pinball could not load. All Arcade browsing features remain available.';play.disabled=false;console.error(error);}});
 document.querySelector('#full-debug-toggle').addEventListener('click',e=>{const on=field.classList.toggle('debug-visible');e.currentTarget.setAttribute('aria-pressed',String(on));drawDebug();});
 
 for(const side of document.querySelectorAll('.arcade-side')){side.addEventListener('pointerdown',()=>engine?.pause('Paused for community interaction.'));side.addEventListener('focusin',()=>engine?.pause('Paused for community interaction.'));}
