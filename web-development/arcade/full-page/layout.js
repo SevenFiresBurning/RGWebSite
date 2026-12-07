@@ -14,14 +14,15 @@ function arrange(){
  for(const e of items){const id=e.dataset.object,[xp,yp,w]=positions[id],fixed=['jukebox','changer'].includes(id)||id.startsWith('bumper-');const minimumX=mobile?30:40,expanded=id==='jukebox'&&!e.classList.contains('is-collapsed');const ew=Math.min(expanded?300:fixed?w:width*w/100,safeRight-minimumX);let x=Math.max(minimumX,Math.min(width*xp/100,safeRight-ew)),y=yp;
  if(id==='afterfall')x=Math.min(safeRight-ew,x+(mobile?Math.min(192,width*.12):192));
  const previous=name=>placed.find(p=>p.id===name),bottom=name=>{const p=previous(name);return p?p.y+p.h:0;};
- const anchors={jukebox:()=>bottom('afterfall')+30,'hat-rack-rhythm':()=>Math.max(bottom('ur-in-trouble'),bottom('urin-trouble-christmas-caper'))+30,changer:()=>(previous('hat-rack-rhythm')?.y||0)+45,afterfall:()=>bottom('hat-rack-rhythm')+30,'bumper-d':()=>Math.max(bottom('afterfall'),bottom('jukebox'))+45};
+ const anchors={jukebox:()=>bottom('afterfall')+30,'hat-rack-rhythm':()=>Math.max(bottom('ur-in-trouble'),bottom('urin-trouble-christmas-caper'))+30,changer:()=>(previous('hat-rack-rhythm')?.y||0)+45,afterfall:()=>bottom('hat-rack-rhythm')+30,'bumper-c':()=>mobile?Math.max(bottom('changer'),bottom('jukebox'))+24:yp,'bumper-d':()=>mobile?Math.max(bottom('changer'),bottom('jukebox'))+24:Math.max(bottom('afterfall'),bottom('jukebox'))+45};
  if(anchors[id])y=anchors[id]();
  e.style.setProperty('--object-x',x+'px');e.style.setProperty('--object-width',ew+'px');e.style.setProperty('--object-y',y+'px');const height=e.offsetHeight;
  // Preserve staggering while widening any actual rendered gaps to a ball corridor.
  for(let pass=0;pass<placed.length+1;pass++){const clash=placed.find(p=>x<p.x+p.w+26&&x+ew+26>p.x&&y<p.y+p.h+28&&y+height+28>p.y);if(!clash)break;y=clash.y+clash.h+30;}
  e.style.setProperty('--object-y',y+'px');placed.push({id,x,y,w:ew,h:height});
  }
- field.style.height=Math.max(mobile?2600:1500,...placed.map(p=>p.y+p.h+360))+'px';field.classList.add('is-positioned');drawTrack();drawWires();drawDebug();
+ const lowerClearance=mobile?380*Math.min(1,width/600):360;
+ field.style.height=Math.max(mobile?0:1500,...placed.map(p=>p.y+p.h+lowerClearance))+'px';field.classList.add('is-positioned');drawTrack();drawWires();drawDebug();
  }finally{arranging=false;}
 }
 function queueLayout(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;engine?.pause('Layout changed. Resume after geometry is rebuilt.');arrange();engine?.rebuild();drawDebug();});}

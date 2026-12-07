@@ -56,9 +56,17 @@ export function step(run,world,input,dt=SETTINGS.fixedStep){
   if(run.mode!=='playing')continue;b.vy+=world.gravity*h;b.vx*=Math.exp(-SETTINGS.drag*h);b.vy*=Math.exp(-SETTINGS.drag*h);const speed=Math.hypot(b.vx,b.vy);if(speed>world.maxSpeed){b.vx*=world.maxSpeed/speed;b.vy*=world.maxSpeed/speed;}b.x+=b.vx*h;b.y+=b.vy*h;
   // Rearm only after leaving every surface sharing the scoring identity.
   for(const id of run.contacts){const obj=world.objects.find(o=>o.id===id),flipper=run.flippers.find(f=>f.id===id),segments=world.rails.filter(r=>r.id===id);const separated=flipper?(()=>{const tip={x:flipper.x+flipper.length*Math.cos(flipper.angle),y:flipper.y+flipper.length*Math.sin(flipper.angle)},p=closestPoint(b,flipper,tip);return Math.hypot(b.x-p.x,b.y-p.y)>b.radius+flipper.radius+5;})():obj?(obj.circle?Math.hypot(b.x-obj.x,b.y-obj.y)>b.radius+obj.radius+5:!inside(b,obj.vertices)&&polygonDistance(b,obj.vertices)>b.radius+5):segments.every(r=>{const p=closestPoint(b,r.a,r.b);return Math.hypot(b.x-p.x,b.y-p.y)>b.radius+r.radius+5;});if(separated)run.contacts.delete(id);}
-  for(const rail of world.rails){const hit=capsuleContact(b,rail.a,rail.b,rail.radius,SETTINGS.restitution);if(hit&&award(run,world,rail,hit.approach)&&rail.kick){b.vx+=hit.nx*rail.kick;b.vy+=hit.ny*rail.kick;}}
+  for(const rail of world.rails){
+   if(rail.id==='guide-left'||rail.id==='guide-right'){const f=run.flippers.find(f=>rail.id==='guide-'+f.id);if(Math.hypot(b.x-f.x,b.y-f.y)<f.radius+b.radius+4*world.scale)continue;}
+   const hit=capsuleContact(b,rail.a,rail.b,rail.radius,SETTINGS.restitution);if(hit&&award(run,world,rail,hit.approach)&&rail.kick){b.vx+=hit.nx*rail.kick;b.vy+=hit.ny*rail.kick;}}
   for(const obj of world.objects){const hit=obj.circle?capsuleContact(b,obj,obj,obj.radius,.88):hitPolygon(b,obj,world);if(hit&&award(run,world,obj,hit.approach)){const kick=(obj.circle?SETTINGS.bumperKick:0)*world.scale;b.vx+=hit.nx*kick;b.vy+=hit.ny*kick;}}
-  for(const f of run.flippers){const tip={x:f.x+f.length*Math.cos(f.angle),y:f.y+f.length*Math.sin(f.angle)},hit=capsuleContact(b,f,tip,f.radius,SETTINGS.flipperRestitution,f);if(hit&&hit.approach>30&&input[f.id]&&Math.abs(f.omega)>1){award(run,world,{id:f.id,kind:'flipper-hit',points:POINTS.flipper},hit.approach);/* Moving-surface response supplies the impulse; scoring never changes its strength. */}}
+  for(const f of run.flippers){
+   const sign=f.id==='left'?1:-1,up={x:Math.sin(f.angle)*sign,y:-Math.cos(f.angle)*sign};
+   // Once a falling ball is below the blade it must drain, not hook onto its underside.
+   if(b.vy>=0&&(b.x-f.x)*up.x+(b.y-f.y)*up.y < -b.radius*.25)continue;
+   const tip={x:f.x+f.length*Math.cos(f.angle),y:f.y+f.length*Math.sin(f.angle)},hit=capsuleContact(b,f,tip,f.radius,SETTINGS.flipperRestitution,f);
+   if(hit&&!input[f.id]&&hit.ny<-.25&&Math.hypot(hit.point.x-f.x,hit.point.y-f.y)<f.radius+b.radius&&Math.abs(b.vx)<SETTINGS.hingeRollSpeed*world.scale)b.vx=sign*SETTINGS.hingeRollSpeed*world.scale;
+   if(hit&&hit.approach>30&&input[f.id]&&Math.abs(f.omega)>1){award(run,world,{id:f.id,kind:'flipper-hit',points:POINTS.flipper},hit.approach);/* Moving-surface response supplies the impulse; scoring never changes its strength. */}}
   const reboundSpeed=Math.hypot(b.vx,b.vy);if(reboundSpeed>world.maxSpeed){b.vx*=world.maxSpeed/reboundSpeed;b.vy*=world.maxSpeed/reboundSpeed;}
   if(b.y-b.radius>world.height){drain(run,world);break;}
   if(b.x>world.laneDivider+b.radius&&b.y>world.spawnY+5*world.scale&&b.vy>0){run.mode='ready';run.charge=0;b.x=world.laneX;b.y=world.spawnY;b.vx=b.vy=0;run.events.push({type:'lane-return'});break;}
