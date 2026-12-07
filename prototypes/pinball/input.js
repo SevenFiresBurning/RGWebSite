@@ -8,18 +8,18 @@ export class HeldControls {
 }
 export function bindInput(root,callbacks,environment={window,document}){
  const {window:windowHost,document:documentHost}=environment;
- const abort=new AbortController(),options={signal:abort.signal},held=new HeldControls(callbacks.change);
+ const abort=new AbortController(),options={signal:abort.signal},held=new HeldControls(callbacks.change),timers=new Set();
  const keys={ArrowLeft:'left',ArrowRight:'right',' ':'plunger'};
- const listen=(host,type,fn)=>host.addEventListener(type,fn,options);
+ const listen=(host,type,fn,capture=false)=>host.addEventListener(type,fn,{...options,capture});
  for(const button of root.querySelectorAll('[data-hold]')){
-  const action=button.dataset.hold;
+  const action=button.dataset.hold;let keyboardClick=false;
   listen(button,'pointerdown',event=>{if(event.button!==0)return;event.preventDefault();button.focus({preventScroll:true});button.setPointerCapture(event.pointerId);held.set('pointer:'+event.pointerId,action,true);});
   const release=event=>held.set('pointer:'+event.pointerId,action,false,event.type!=='pointerup');
   for(const type of ['pointerup','pointercancel','lostpointercapture'])listen(button,type,release);
-  listen(button,'keydown',event=>{if(![' ','Enter'].includes(event.key))return;event.preventDefault();event.stopPropagation();if(!event.repeat)held.set('button:'+action+event.key,action,true);});
+  listen(button,'keydown',event=>{if(![' ','Enter'].includes(event.key))return;event.preventDefault();event.stopPropagation();keyboardClick=true;if(!event.repeat)held.set('button:'+action+event.key,action,true);});
   listen(button,'keyup',event=>{if(![' ','Enter'].includes(event.key))return;event.preventDefault();event.stopPropagation();held.set('button:'+action+event.key,action,false);});
   // Assistive technologies can activate a button without a pointer or held key.
-  listen(button,'click',event=>{if(event.detail!==0)return;held.set('assistive:'+action,action,true);setTimeout(()=>held.set('assistive:'+action,action,false),120);});
+  listen(button,'click',event=>{if(event.detail!==0)return;if(keyboardClick){keyboardClick=false;return;}held.set('assistive:'+action,action,true);const timer=setTimeout(()=>{timers.delete(timer);held.set('assistive:'+action,action,false);},120);timers.add(timer);});
  }
  listen(root,'pointerdown',event=>{if(!event.target.closest('button,a,summary'))root.focus({preventScroll:true});});
  listen(windowHost,'keydown',event=>{
@@ -28,10 +28,16 @@ export function bindInput(root,callbacks,environment={window,document}){
   if(event.target.closest('button')&&[' ','Enter'].includes(event.key))return;
   const action=event.code==='ShiftLeft'?'left':event.code==='ShiftRight'?'right':keys[event.key];if(!action)return;event.preventDefault();if(!event.repeat)held.set('key:'+event.code,action,true);
  });
- listen(windowHost,'keyup',event=>{const source='key:'+event.code,action=held.sources.get(source);if(action){event.preventDefault();held.set(source,action,false);}});
+ listen(windowHost,'keyup',event=>{
+  const source='key:'+event.code,action=held.sources.get(source);if(action){event.preventDefault();held.set(source,action,false);}
+  // Key-up may reach a different focused control; release keyboard button sources too.
+  if([' ','Enter'].includes(event.key))for(const [id,value]of [...held.sources])if(id.startsWith('button:')&&id.endsWith(event.key))held.set(id,value,false);
+ },true);
+ for(const type of ['pointerup','pointercancel'])listen(windowHost,type,event=>{const id='pointer:'+event.pointerId,action=held.sources.get(id);if(action)held.set(id,action,false,type!=='pointerup');});
+ listen(windowHost,'pointermove',event=>{if(event.buttons!==0)return;const id='pointer:'+event.pointerId,action=held.sources.get(id);if(action)held.set(id,action,false,true);});
  listen(root,'focusout',event=>{if(!root.contains(event.relatedTarget)){held.clear();callbacks.interrupted('focus');}});
  listen(windowHost,'blur',()=>{held.clear();callbacks.interrupted('window');});
- return {held,clear:()=>held.clear(),destroy(){held.clear();abort.abort();}};
+ return {held,clear:()=>held.clear(),destroy(){for(const timer of timers)clearTimeout(timer);timers.clear();held.clear();abort.abort();}};
 }
 
 export function bindVisibility(documentHost,onHidden,signal){documentHost.addEventListener('visibilitychange',()=>{if(documentHost.hidden)onHidden();},{signal});}

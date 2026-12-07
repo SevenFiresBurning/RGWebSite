@@ -1,3 +1,4 @@
+import './web-development/arcade/development-popup.js';
 import './arcade-feed.js';
 import {createRenderer} from './prototypes/pinball/render.js';
 import {createState} from './prototypes/pinball/state.js';

@@ -70,6 +70,7 @@ function canonicalLinks(html,file){return html.replace(/href="([^"]+)"/g,(match,
 });}
 for(const p of config.pages){let s=p.article?articlePage(p,config):fs.readFileSync(root+'/'+p.file,'utf8');
 s=s.replace(/<!-- rg:pinball-cabinet -->[\s\S]*?<!-- \/rg:pinball-cabinet -->/g,()=>"<!-- rg:pinball-cabinet -->"+fs.readFileSync(root+'/scripts/templates/arcade/pinball.html','utf8')+"<!-- /rg:pinball-cabinet -->");
+s=s.replace(/<!-- rg:arcade-full-page -->[\s\S]*?<!-- \/rg:arcade-full-page -->/g,()=>"<!-- rg:arcade-full-page -->"+fs.readFileSync(root+'/scripts/templates/arcade/full-page.html','utf8')+"<!-- /rg:arcade-full-page -->");
 s=s.replace(/<!-- rg:arcade-directory -->[\s\S]*?<!-- \/rg:arcade-directory -->/,'<!-- rg:arcade-directory -->'+arcadeDirectory()+'<!-- /rg:arcade-directory -->');
 s=s.replace(/<!-- rg:connections -->[\s\S]*?<!-- \/rg:connections -->/g,'').replace(/<!-- rg:connection-assets -->[\s\S]*?<!-- \/rg:connection-assets -->/g,'');
 s=s.replace(/<!-- rg:yeschef-demo-action -->[\s\S]*?<!-- \/rg:yeschef-demo-action -->/g,()=>yesChefDemoAction());

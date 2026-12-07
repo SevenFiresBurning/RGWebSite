@@ -49,7 +49,54 @@
         "repository": null,
         "localProject": "C:/Users/resis/OneDrive/Desktop/UrineTrouble",
         "deployment": "Bundled static game route in RGWebSite; source folder has no Git metadata."
+      },
+      "pinball": {
+        "points": 100,
+        "fullCircuitTarget": true
       }
+    },
+    {
+      "id": "urin-trouble-christmas-caper",
+      "title": "Urin Trouble: A Christmas Caper",
+      "description": "Currently in development. Coming soon!",
+      "eyebrow": "In Development",
+      "artwork": {
+        "src": "/web-development/arcade/previews/christmas-caper-placeholder.svg",
+        "alt": "Temporary Christmas Caper title artwork with teal school lockers and simple seasonal paper decorations"
+      },
+      "playUrl": null,
+      "projectUrl": null,
+      "status": "in-development",
+      "supportedDevices": [],
+      "controls": {
+        "keyboard": [],
+        "pointer": []
+      },
+      "credits": {
+        "developer": "Resistance & Ground",
+        "artists": [],
+        "note": "Individual artwork and music attribution has not been supplied; project attribution is not an artwork license."
+      },
+      "soundtrack": {
+        "type": "unconfirmed",
+        "tracks": [],
+        "defaultMuted": null,
+        "note": "No playable build supplied."
+      },
+      "featured": true,
+      "scoreGameId": null,
+      "launchLabel": "Coming soon",
+      "launchAriaLabel": "About Urin Trouble: A Christmas Caper — in development",
+      "source": {
+        "repository": null,
+        "localProject": null,
+        "deployment": "Development announcement only; no game or project route."
+      },
+      "pinball": {
+        "points": 100,
+        "fullCircuitTarget": true
+      },
+      "developmentPopup": true
     },
     {
       "id": "hat-rack-rhythm",
@@ -99,6 +146,10 @@
         "repository": null,
         "localProject": "C:/Users/resis/OneDrive/Desktop/HatGame",
         "deployment": "Bundled HTML/CSS/JS in RGWebSite; source folder has no Git metadata."
+      },
+      "pinball": {
+        "points": 100,
+        "fullCircuitTarget": true
       }
     },
     {
@@ -139,6 +190,10 @@
         "repository": null,
         "localProject": null,
         "deployment": "Project detail page only; no game launch."
+      },
+      "pinball": {
+        "points": 100,
+        "fullCircuitTarget": true
       }
     }
   ]

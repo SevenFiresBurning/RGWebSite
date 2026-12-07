@@ -13,11 +13,12 @@ for(const game of manifest.games){
  assert.equal(typeof game.featured,'boolean');assert(Array.isArray(game.supportedDevices));assert(game.supportedDevices.every(d=>['desktop','tablet','mobile'].includes(d)));
  assert(Array.isArray(game.controls.keyboard)&&Array.isArray(game.controls.pointer));assert(game.credits.developer&&Array.isArray(game.credits.artists));
  assert(game.soundtrack.type&&Array.isArray(game.soundtrack.tracks));assert(game.source&&Object.hasOwn(game.source,'repository'));
- localFile(game.artwork.src);assert(game.artwork.alt);assert(game.playUrl||game.projectUrl);
+ localFile(game.artwork.src);assert(game.artwork.alt);assert(game.playUrl||game.projectUrl||game.developmentPopup);
  if(game.playUrl){const file=localFile(game.playUrl),source=fs.readFileSync(root+'/'+file,'utf8');assert(source.includes('noindex,follow'));assert(source.includes('rg-demo-return'));assert(game.status!=='in-development');}
  if(game.projectUrl)localFile(game.projectUrl);
  if(game.scoreGameId){assert(scoreIds.has(game.scoreGameId));assert(game.playUrl);}else assert.equal(game.scoreGameId,null);
- assert(cards.includes('<h2>'+game.title+'</h2>'));assert(cards.includes('href="'+(game.playUrl||game.projectUrl)+'"'));
+ assert(cards.includes('<h2>'+game.title+'</h2>'));assert(game.developmentPopup?cards.includes('data-development-game="'+game.id+'"'):cards.includes('href="'+(game.playUrl||game.projectUrl)+'"'));
+ if(game.developmentPopup){assert.equal(game.playUrl,null);assert.equal(game.projectUrl,null);assert.equal(game.status,'in-development');assert.equal(game.pinball.points,100);assert(game.pinball.fullCircuitTarget);}
 }
 const afterfall=manifest.games.find(g=>g.id==='afterfall');assert(afterfall&&afterfall.playUrl===null&&afterfall.scoreGameId===null,'Do not invent an AfterFall demo or rankings');
 assert(!/<iframe|<audio|<canvas|games\/[^" ]+\.js/.test(cards),'Directory must not load engines or audio');
