@@ -24,7 +24,7 @@
     body.replaceChildren();
     document.querySelector('.score-table caption').textContent = selector.selectedOptions[0].textContent+' — Top 10';
     const play = document.querySelector('#score-play');
-    play.href = game === 'rg-pinball' ? (document.querySelector('#pin-start-panel')?(document.querySelector('#pin-start-panel').hidden?'#pin-machine':'#pin-play'):'/web-development/built-by-rg/arcade/#pin-play') : game === 'ur-in-trouble' ? '/web-development/arcade/games/urine-trouble/' : '/web-development/arcade/games/hatgame/';
+    play.href = game === 'rg-pinball' ? '/web-development/arcade/games/rg-pinball/' : game === 'ur-in-trouble' ? '/web-development/arcade/games/urine-trouble/' : '/web-development/arcade/games/hatgame/';
     play.textContent = 'Play '+selector.selectedOptions[0].textContent;
     const message = document.querySelector('#score-empty');
     message.hidden = false; message.textContent = 'Loading public scores…';
@@ -50,10 +50,10 @@
   function layoutNotes() {
     const wall=document.querySelector('#wall-notes');
     const scores=document.querySelector('[aria-labelledby="scores-heading"]');
-    const games=document.querySelector('.arcade-collection')||document.querySelector('#review-field');
+    const games=document.querySelector('.arcade-collection,.arcade-browse-games')||document.querySelector('#review-field');
     const bottom=matchMedia('(min-width:1150px)').matches?Math.max(scores.getBoundingClientRect().bottom,games.getBoundingClientRect().bottom):scores.getBoundingClientRect().bottom;
     // A6 stacks Wall and scores: measuring the directory below would feed height back into itself.
-    venue.style.height=document.querySelector('.arcade-room,#review-field')?'auto':Math.max(240,bottom-venue.getBoundingClientRect().top)+'px';
+    venue.style.height=document.querySelector('.arcade-room,.arcade-browse,#review-field')?'auto':Math.max(240,bottom-venue.getBoundingClientRect().top)+'px';
     const now=Date.now()+(store.wallClockOffset||0);
     activeNotes.forEach(note => {
       const mark=noteNodes.get(note.id);

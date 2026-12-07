@@ -153,6 +153,54 @@
       }
     },
     {
+      "id": "rg-pinball",
+      "title": "R&G Pinball",
+      "description": "A standalone pinball prototype with a vintage cabinet, electrical circuits, six indicator-light targets, and three balls per run.",
+      "eyebrow": "Pinball / In development",
+      "artwork": {
+        "src": "/assets/pinball-plunger.png",
+        "alt": "Worn steel spring plunger for R&G Pinball"
+      },
+      "playUrl": "/web-development/arcade/games/rg-pinball/",
+      "projectUrl": null,
+      "status": "playable-prototype",
+      "supportedDevices": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "controls": {
+        "keyboard": [
+          "Left/Right Shift or arrows: flippers",
+          "Hold/release Space: launch",
+          "P or Escape: pause"
+        ],
+        "pointer": [
+          "Hold independent flipper buttons",
+          "Hold and release the plunger"
+        ]
+      },
+      "credits": {
+        "developer": "Resistance & Ground",
+        "artists": [],
+        "note": "Original R&G cabinet and game artwork."
+      },
+      "soundtrack": {
+        "type": "procedural-sfx",
+        "tracks": [],
+        "defaultMuted": true
+      },
+      "featured": false,
+      "scoreGameId": null,
+      "launchLabel": "Play Pinball",
+      "launchAriaLabel": "Play R&G Pinball",
+      "source": {
+        "repository": "SevenFiresBurning/RGWebSite",
+        "localProject": "prototypes/pinball",
+        "deployment": "Standalone page using the existing cabinet game engine."
+      }
+    },
+    {
       "id": "afterfall",
       "title": "AfterFall",
       "description": "A strategy game prototype in development, centered on territory, resources, infrastructure, and diplomacy.",

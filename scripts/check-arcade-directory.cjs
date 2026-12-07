@@ -17,7 +17,7 @@ for(const game of manifest.games){
  if(game.playUrl){const file=localFile(game.playUrl),source=fs.readFileSync(root+'/'+file,'utf8');assert(source.includes('noindex,follow'));assert(source.includes('rg-demo-return'));assert(game.status!=='in-development');}
  if(game.projectUrl)localFile(game.projectUrl);
  if(game.scoreGameId){assert(scoreIds.has(game.scoreGameId));assert(game.playUrl);}else assert.equal(game.scoreGameId,null);
- assert(cards.includes('<h2>'+game.title+'</h2>'));assert(game.developmentPopup?cards.includes('data-development-game="'+game.id+'"'):cards.includes('href="'+(game.playUrl||game.projectUrl)+'"'));
+ assert(cards.includes('<h2>'+game.title.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</h2>'));assert(game.developmentPopup?cards.includes('data-development-game="'+game.id+'"'):cards.includes('href="'+(game.playUrl||game.projectUrl)+'"'));
  if(game.developmentPopup){assert.equal(game.playUrl,null);assert.equal(game.projectUrl,null);assert.equal(game.status,'in-development');assert.equal(game.pinball.points,100);assert(game.pinball.fullCircuitTarget);}
 }
 const afterfall=manifest.games.find(g=>g.id==='afterfall');assert(afterfall&&afterfall.playUrl===null&&afterfall.scoreGameId===null,'Do not invent an AfterFall demo or rankings');
