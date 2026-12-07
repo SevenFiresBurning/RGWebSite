@@ -34,7 +34,9 @@ export function bindInput(root,callbacks,environment={window,document}){
   if([' ','Enter'].includes(event.key))for(const [id,value]of [...held.sources])if(id.startsWith('button:')&&id.endsWith(event.key))held.set(id,value,false);
  },true);
  for(const type of ['pointerup','pointercancel'])listen(windowHost,type,event=>{const id='pointer:'+event.pointerId,action=held.sources.get(id);if(action)held.set(id,action,false,type!=='pointerup');});
- listen(windowHost,'pointermove',event=>{if(event.buttons!==0)return;const id='pointer:'+event.pointerId,action=held.sources.get(id);if(action)held.set(id,action,false,true);});
+ // Mouse button recovery must not cancel a held finger/pen: mobile browsers can
+ // report buttons=0 during contact. Their pointerup/cancel is authoritative.
+ listen(windowHost,'pointermove',event=>{if(event.pointerType&&event.pointerType!=='mouse'||event.buttons!==0)return;const id='pointer:'+event.pointerId,action=held.sources.get(id);if(action)held.set(id,action,false,true);});
  listen(root,'focusout',event=>{if(!root.contains(event.relatedTarget)){held.clear();callbacks.interrupted('focus');}});
  listen(windowHost,'blur',()=>{held.clear();callbacks.interrupted('window');});
  return {held,clear:()=>held.clear(),destroy(){for(const timer of timers)clearTimeout(timer);timers.clear();held.clear();abort.abort();}};
