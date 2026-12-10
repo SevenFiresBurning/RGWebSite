@@ -14,11 +14,12 @@ if(bay){
   const catalog=await catalogResponse.json(),tracks=validateCatalog(catalog).tracks,config=await configResponse.json();
   player=mountJukebox(bay.querySelector('#shared-jukebox-host'),tracks,{id:'shared-jukebox',demo:catalog.mode==='demo',initialState:store.read(),onStateChange:onState});
   mountBillChanger(bay.querySelector('#shared-changer-host'),config.connections.find(group=>group.id==='pay').ports,{id:'shared-changer'});
-  const notice=bay.querySelector('.machine-catalog-notice');if(catalog.mode==='demo'){notice.hidden=false;notice.textContent='Jukebox preview: generated test tones only. No artist recordings are published.';}
+  const notice=bay.querySelector('.machine-catalog-notice');if(catalog.mode==='demo'&&!bay.closest('.arcade-browse')){notice.hidden=false;notice.textContent='Jukebox preview: generated test tones only. No artist recordings are published.';}
   const roomy=matchMedia('(min-width:900px)').matches;
   for(const button of bay.querySelectorAll('[data-machine-expand]')){
    const unit=button.closest('.machine-unit');button.disabled=false;
    const setExpanded=value=>{unit.classList.toggle('is-collapsed',!value);button.setAttribute('aria-expanded',String(value));button.textContent=value?'Compact':'Expand';};
+   if(bay.closest('.arcade-browse')){setExpanded(true);button.hidden=true;continue;}
    setExpanded(bay.dataset.fullMachines==='true'&&roomy&&!(button.dataset.machineExpand==='jukebox'&&bay.closest('.arcade-room')&&matchMedia('(min-width:1200px)').matches));
    button.addEventListener('click',()=>{const expanded=button.getAttribute('aria-expanded')!=='true';setExpanded(expanded);});
   }

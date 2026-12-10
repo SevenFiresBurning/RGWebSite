@@ -4,7 +4,7 @@ assert.equal(manifest.schemaVersion,1);
 const ids=new Set(),scoreIds=new Set(['hat-rack-rhythm','ur-in-trouble']);
 function localFile(url){assert.equal(typeof url,'string');assert(url.startsWith('/')&&!url.startsWith('//'));assert(!/[?#]/.test(url));const pathname=new URL(url,'https://local').pathname;let f=pathname.slice(1);if(f.endsWith('/'))f+='index.html';let base=root;for(const segment of f.split('/')){assert(!['.','..',''].includes(segment));assert(fs.readdirSync(base).includes(segment),'Missing or case-mismatched '+url);base=path.join(base,segment);}assert(fs.statSync(base).isFile());return f;}
 const html=fs.readFileSync(root+'/web-development/built-by-rg/arcade/index.html','utf8');
-const cards=html.match(/<!-- rg:arcade-directory -->([\s\S]*?)<!-- \/rg:arcade-directory -->/)?.[1];assert(cards,'Missing generated Arcade directory');
+const cards=(html.match(/<!-- rg:arcade-directory -->([\s\S]*?)<!-- \/rg:arcade-directory -->/)?.[1]||'')+(html.match(/<!-- rg:arcade-featured -->([\s\S]*?)<!-- \/rg:arcade-featured -->/)?.[1]||'');assert(cards,'Missing generated Arcade directory');
 assert.equal((cards.match(/class="gallery-card"/g)||[]).length,manifest.games.length);
 for(const game of manifest.games){
  assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(game.id)&&!ids.has(game.id));ids.add(game.id);

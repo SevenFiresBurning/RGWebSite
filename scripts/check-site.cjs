@@ -83,7 +83,8 @@ for(const page of config.pages){
  assert(!/<button|aria-pressed|role="switch"/.test(panel),'Connections must remain normal links '+page.file);
  if(page.file!=='index.html')assert(panel.includes('class="patch-conductor"')&&panel.includes('class="patch-signal"'),'Continuous current layer missing '+page.file);
  if(page.file==='index.html')assert(html.includes('class="home-support-slot"><!-- rg:home-support --><!-- rg:connections -->'),'Homepage support panel must remain in its utility slot');
- else assert(html.includes('<!-- /rg:component-start --><!-- rg:connections -->'),'Panel must immediately follow the unchanged top component line '+page.file);
+ else if(page.file==='web-development/built-by-rg/arcade/index.html')assert(html.includes('class="arcade-center-panel"'),'Arcade Follow panel belongs between machines');
+ else assert(html.includes('<!-- /rg:connections --><!-- rg:component-start -->'),'Panel must immediately precede the unchanged top component line '+page.file);
  assert(html.indexOf('<!-- rg:connections -->')<html.indexOf('</main>'),'Panel remains in footer '+page.file);
  for(const group of config.connections)for(const port of group.ports)assert(html.includes(`href="${port.href}" target="_blank" rel="noopener noreferrer"`),'Connection destination drift '+page.file+' '+port.label);
 }

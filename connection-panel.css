@@ -98,3 +98,18 @@
   .patch-group { padding-bottom:0; }
   .patch-group + .patch-group { padding-top:8px; border-top:0; }
 }
+
+/* A single Follow bank fills the compact housing instead of half of it. */
+.patch-panel:not(.support-panel){width:min(290px,calc(100% - 24px));padding:10px 10px 22px;margin:16px auto 14px}
+.patch-panel:not(.support-panel) .patch-groups{grid-template-columns:minmax(0,1fr);gap:0}
+.patch-panel:not(.support-panel) .patch-group ul{gap:14px}
+.patch-panel:not(.support-panel) .patch-port{min-height:60px;padding:2px 0;gap:4px}
+.patch-panel:not(.support-panel) .patch-contact{gap:5px;min-height:32px}
+.patch-panel:not(.support-panel) .patch-socket{width:26px;height:26px}.patch-panel:not(.support-panel) .patch-socket img{width:16px;height:16px}
+.patch-panel:not(.support-panel) .patch-contact .patch-switch{width:21px;height:30px;border-color:#a0aab5;box-shadow:inset 0 1px 3px #000,0 1px 2px #0008}
+.patch-panel:not(.support-panel) .patch-switch::before{width:11px;height:11px;left:4px;bottom:3px}
+.patch-panel:not(.support-panel) .patch-stem{width:5px;height:20px;left:7px;bottom:8px;box-shadow:1px 2px 2px #0008}
+.patch-panel:not(.support-panel) .patch-led{width:4px;height:4px;right:2px;top:2px}
+.patch-panel:not(.support-panel) .patch-label{font-size:10px}
+
+.patch-panel.patch-panel:not(.support-panel){width:min(290px,calc(100% - 24px))}

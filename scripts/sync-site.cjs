@@ -71,10 +71,10 @@ function canonicalLinks(html,file){return html.replace(/href="([^"]+)"/g,(match,
 for(const p of config.pages){let s=p.article?articlePage(p,config):fs.readFileSync(root+'/'+p.file,'utf8');
 s=s.replace(/<!-- rg:pinball-cabinet -->[\s\S]*?<!-- \/rg:pinball-cabinet -->/g,()=>"<!-- rg:pinball-cabinet -->"+fs.readFileSync(root+'/scripts/templates/arcade/pinball.html','utf8')+"<!-- /rg:pinball-cabinet -->");
 s=s.replace(/<!-- rg:arcade-browse -->[\s\S]*?<!-- \/rg:arcade-browse -->/g,()=>"<!-- rg:arcade-browse -->"+fs.readFileSync(root+'/scripts/templates/arcade/browse.html','utf8')+"<!-- /rg:arcade-browse -->");
-s=s.replace(/<!-- rg:arcade-directory -->[\s\S]*?<!-- \/rg:arcade-directory -->/,'<!-- rg:arcade-directory -->'+arcadeDirectory()+'<!-- /rg:arcade-directory -->');
+s=s.replace(/<!-- rg:arcade-directory -->[\s\S]*?<!-- \/rg:arcade-directory -->/,'<!-- rg:arcade-directory -->'+arcadeDirectory(game=>game.id!=='ur-in-trouble')+'<!-- /rg:arcade-directory -->');
 s=s.replace(/<!-- rg:connections -->[\s\S]*?<!-- \/rg:connections -->/g,'').replace(/<!-- rg:connection-assets -->[\s\S]*?<!-- \/rg:connection-assets -->/g,'');
 s=s.replace(/<!-- rg:yeschef-demo-action -->[\s\S]*?<!-- \/rg:yeschef-demo-action -->/g,()=>yesChefDemoAction());
-s=s.replace('</head>',`<!-- rg:connection-assets --><link rel="stylesheet" href="${relative(p.file,'connection-panel.css')}?v=slim-4" /><script src="${relative(p.file,'connection-panel.js')}?v=slim-4" defer></script><!-- /rg:connection-assets --></head>`);
+s=s.replace('</head>',`<!-- rg:connection-assets --><link rel="stylesheet" href="${relative(p.file,'connection-panel.css')}?v=follow-switch-5" /><script src="${relative(p.file,'connection-panel.js')}?v=follow-switch-5" defer></script><!-- /rg:connection-assets --></head>`);
 s=s.replace(/<!-- rg:article-list -->[\s\S]*?<!-- \/rg:article-list -->/,'<!-- rg:article-list -->'+articleListing(p,config)+'<!-- /rg:article-list -->');s=s.replace(/<header\b[^>]*>[\s\S]*?<\/header>/,header(p));s=s.replace(/<!-- rg:metadata -->[\s\S]*?<!-- \/rg:metadata -->/,metadata(p));
 const crumbs=`<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${ancestors(p).map((a,i,list)=>`<li>${i===list.length-1?`<span aria-current="page">${esc(a.title)}</span>`:`<a href="${relative(p.file,a.file)}">${a.file==='index.html'?'Home':esc(a.title)}</a>`}</li>`).join('')}</ol></nav>`;
 s=s.replace(/<!-- rg:breadcrumbs -->[\s\S]*?<!-- \/rg:breadcrumbs -->/,'<!-- rg:breadcrumbs -->'+crumbs+'<!-- /rg:breadcrumbs -->');// Shared decoration remains generated, including article-template outputs.
@@ -90,10 +90,10 @@ if(p.file==='index.html'){
  s=s.replace('<!-- rg:home-support -->','<!-- rg:home-support -->'+connectionPanel(p,config));
  if(!s.includes('home-navigation.css'))s=s.replace('</head>','<link rel="stylesheet" href="home-navigation.css" /><script src="home-navigation.js" defer></script></head>');
 }
-else s=s.replace('<!-- /rg:component-start -->','<!-- /rg:component-start -->'+connectionPanel(p,config));
+else if(p.file!=='web-development/built-by-rg/arcade/index.html')s=s.replace('<!-- rg:component-start -->',connectionPanel(p,config)+'<!-- rg:component-start -->');
 s=s.replace(/<!-- rg:shared-machines -->[\s\S]*?<!-- \/rg:shared-machines -->/g,'').replace(/<!-- rg:machine-assets -->[\s\S]*?<!-- \/rg:machine-assets -->/g,'');
 s=s.replace('</head>',sharedMachineAssets()+'</head>');
-if(p.file==='web-development/built-by-rg/arcade/index.html')s=s.replace('<!-- rg:arcade-machines-slot -->','<!-- rg:arcade-machines-slot -->'+sharedMachines(p,config));else s=s.replace('<footer',sharedMachines(p,config)+'<footer');
+if(p.file==='web-development/built-by-rg/arcade/index.html')s=s.replace('<!-- rg:arcade-machines-slot -->','<!-- rg:arcade-machines-slot -->'+sharedMachines(p,config).replace('<div class="machine-unit machine-unit--changer', '<section class="arcade-featured-game" aria-label="Featured game"><p class="eyebrow">Featured game</p><!-- rg:arcade-featured -->'+arcadeDirectory(game=>game.id==='ur-in-trouble')+'<!-- /rg:arcade-featured --></section><div class="arcade-center-panel">'+connectionPanel(p,config)+'</div><div class="machine-unit machine-unit--changer'));else s=s.replace('<footer',sharedMachines(p,config)+'<footer');
 output(p.file,canonicalLinks(s,p.file))}
 // The approved pinball preview participates in music coordination, never standalone engines.
 {const file='prototypes/pinball/index.html';let s=fs.readFileSync(root+'/'+file,'utf8').replace(/<!-- rg:shared-machines -->[\s\S]*?<!-- \/rg:shared-machines -->/g,'').replace(/<!-- rg:machine-assets -->[\s\S]*?<!-- \/rg:machine-assets -->/g,'');s=s.replace('</head>',sharedMachineAssets()+'</head>').replace('<footer',sharedMachines({file},config)+'<footer');output(file,s);}

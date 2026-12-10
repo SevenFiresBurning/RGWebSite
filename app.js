@@ -71,12 +71,19 @@ mobileNav.addEventListener('change', syncNavigationMode);
 const inquiryType=document.querySelector('#type');
 const requestedType=new URLSearchParams(location.search).get('type');
 if(inquiryType&&requestedType){const option=[...inquiryType.options].find(o=>o.value.toLowerCase()===requestedType.toLowerCase()||o.textContent.toLowerCase()===requestedType.toLowerCase());if(option) inquiryType.value=option.value;}
+const inquiryAttachment=document.querySelector('#attachment');
+function validateInquiryAttachment(){if(!inquiryAttachment)return;const file=inquiryAttachment.files?.[0];inquiryAttachment.setCustomValidity(file&&file.size>10*1024*1024?'Please choose a file no larger than 10 MB, or include a listening link.':'');}
+inquiryAttachment?.addEventListener('change',validateInquiryAttachment);
 document.querySelector('#inquiry-form')?.addEventListener('submit',async event=>{
  event.preventDefault();
  const form=event.currentTarget;
  const button=form.querySelector('button[type="submit"]');
  const status=form.querySelector('#form-status');
+ validateInquiryAttachment();if(!form.reportValidity())return;
  const data=new FormData(form);
+ const attachment=data.get('attachment');
+ const hasAttachment=attachment instanceof File&&attachment.size>0;
+ if(!hasAttachment)data.delete('attachment');
  if(button.disabled) return;
  button.disabled=true;
  status.textContent='Sending…';
@@ -87,8 +94,8 @@ document.querySelector('#inquiry-form')?.addEventListener('submit',async event=>
   status.textContent='Thank you. Your inquiry has been sent.';
  }catch{
   const subject=data.get('type')+' — '+data.get('name');
-  const body='Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\n\n'+data.get('message');
-  status.textContent='Online delivery failed. Your email app should open with a prepared draft.';
+  const body='Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\n\n'+data.get('message')+(data.get('music_link')?'\n\nMusic link: '+data.get('music_link'):'')+(hasAttachment?'\n\nPlease attach this file manually: '+attachment.name:'');
+  status.textContent=hasAttachment?'Online delivery failed. Your file was not sent. Your email app should open with a draft; attach the file manually before sending.':'Online delivery failed. Your email app should open with a prepared draft.';
   location.href='mailto:resistanceandground@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
  }finally{
   button.disabled=false;
