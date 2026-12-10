@@ -25,7 +25,7 @@ The old music-publishing article and example-deal source are preserved as text u
 
 ## Forms and media
 
-Contact: `https://formspree.io/f/mjykralg`. Mailing list: `https://formspree.io/f/mljdnpzl`. Existing fields, consent behavior, email fallback, and form handlers are retained. Local tests should mock submissions unless a live test has been explicitly requested.
+Contact: `https://formspree.io/f/mjykralg`. Mailing list: `https://formspree.io/f/mljdnpzl`. Contact inquiries use multipart FormData and stay on the page on failure; entries and selected files are preserved for retry. No automatic mailto fallback. Formspree attachment support must be enabled on the account. Local tests should mock submissions unless a live test has been explicitly requested.
 
 Existing videos and source assets remain unchanged. YesChef and AfterFall are labeled In Development. The current AfterFall logo and both portrait PNGs contain transparency. Preserve the supplied artwork.
 

@@ -1,3 +1,5 @@
+import {accrueCharge} from './capacitor.js';
+import {applyRepellingForces} from './magnets.js';
 import {FIELD,rails,circles,flipperTip} from './geometry.js';
 import {capsuleContact,circleContact,closestPoint} from './collision.js';
 import {freshBall,drain} from './state.js';
@@ -12,6 +14,7 @@ export function step(state,input,dt=FIXED_STEP){
  if(!['ready','playing'].includes(state.mode))return;
  if(!(dt>0&&dt<=FIXED_STEP+.000001))throw Error('Physics requires a bounded fixed step');
  state.time+=dt;
+ if(state.mode==='playing'||state.capacitorDischarge>=0)accrueCharge(state,dt,state.mode==='playing');
  if(state.mode==='ready'&&input.plunger)state.charge=Math.min(1,state.charge+dt/.95);
  // Displacements stay below half a ball radius, including a moving flipper tip.
  const maxMotion=Math.max(Math.hypot(state.ball.vx,state.ball.vy)+FIELD.gravity*dt,16*120);
@@ -20,7 +23,7 @@ export function step(state,input,dt=FIXED_STEP){
  for(let n=0;n<count;n++){
   for(const f of state.flippers){const target=input[f.id]?f.raised:f.rest,delta=target-f.angle,rate=input[f.id]?16:10,change=Math.sign(delta)*Math.min(Math.abs(delta),rate*h);f.angle+=change;f.omega=change/h;}
   if(state.mode!=='playing')continue;
-  const b=state.ball;b.vy+=FIELD.gravity*h;b.vx*=Math.exp(-.045*h);b.vy*=Math.exp(-.045*h);limitVelocity(b);b.x+=b.vx*h;b.y+=b.vy*h;
+  const b=state.ball;b.vy+=FIELD.gravity*h;if(state.magnets)applyRepellingForces(state,h);b.vx*=Math.exp(-.045*h);b.vy*=Math.exp(-.045*h);limitVelocity(b);b.x+=b.vx*h;b.y+=b.vy*h;
   rearm(state);
   for(const rail of rails){const hit=capsuleContact(b,rail.a,rail.b,rail.radius,rail.restitution);if(hit&&awardContact(state,rail,hit)){b.vx+=hit.nx*rail.kick;b.vy+=hit.ny*rail.kick;}}
   for(const body of circles){const hit=circleContact(b,body);if(hit&&awardContact(state,body,hit)){b.vx+=hit.nx*body.kick;b.vy+=hit.ny*body.kick;}}

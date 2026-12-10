@@ -112,11 +112,11 @@
     {
       "id": "rg-pinball",
       "title": "R&G Pinball",
-      "description": "A standalone pinball prototype with a vintage cabinet, electrical circuits, six indicator-light targets, and three balls per run.",
+      "description": "A vertical pinball prototype with eight resistor-light bumpers, repelling magnets, and a two-minute capacitor cycle that unlocks 2× scoring.",
       "eyebrow": "Pinball / In development",
       "artwork": {
-        "src": "/assets/pinball-plunger.png",
-        "alt": "Worn steel spring plunger for R&G Pinball"
+        "src": "/assets/pinball-card-wood.png",
+        "alt": "Worn steel spring plunger mounted on a wooden pinboard for R&G Pinball"
       },
       "playUrl": "/web-development/arcade/games/rg-pinball/",
       "projectUrl": null,

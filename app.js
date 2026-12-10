@@ -88,15 +88,15 @@ document.querySelector('#inquiry-form')?.addEventListener('submit',async event=>
  button.disabled=true;
  status.textContent='Sending…';
  try{
-  const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
-  if(!response.ok) throw new Error('Submission failed');
-  form.reset();
-  status.textContent='Thank you. Your inquiry has been sent.';
+  const {sendInquiry}=await import('/contact/submission.js?v=direct-uploads-1');
+  const result=await sendInquiry(form.action,data);
+  status.textContent=result.message;
+  status.dataset.state=result.ok?'success':'error';
+  status.dataset.errorCode=result.ok?'':result.code;
+  if(result.ok){form.reset();validateInquiryAttachment();}
  }catch{
-  const subject=data.get('type')+' — '+data.get('name');
-  const body='Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\n\n'+data.get('message')+(data.get('music_link')?'\n\nMusic link: '+data.get('music_link'):'')+(hasAttachment?'\n\nPlease attach this file manually: '+attachment.name:'');
-  status.textContent=hasAttachment?'Online delivery failed. Your file was not sent. Your email app should open with a draft; attach the file manually before sending.':'Online delivery failed. Your email app should open with a prepared draft.';
-  location.href='mailto:resistanceandground@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  status.dataset.state='error';status.dataset.errorCode='LOAD_ERROR';
+  status.textContent='The submission service could not load. Your entries and file are still here. Please retry.';
  }finally{
   button.disabled=false;
  }

@@ -1,6 +1,6 @@
 import {FIELD,flipperSpecs} from './geometry.js';
 export function freshBall(){return {x:550,y:936,vx:0,vy:0,radius:FIELD.ballRadius};}
-export function createState(){return {mode:'ready',score:0,ballsRemaining:3,ball:freshBall(),charge:0,time:0,flippers:flipperSpecs.map(f=>({...f,angle:f.rest,omega:0})),unlocked:new Set(),armed:new Map(),lastAward:new Map(),flashes:new Map(),events:[],message:'Ball 1 ready. Hold the plunger, then release.',microsteps:0};}
+export function createState({magnets=false}={}){return {magnets,magnetContacts:new Set(),capacitorCharge:0,capacitorElapsed:0,capacitorDischarge:-1,capacitorCycles:0,scoreMultiplier:1,activePlayTime:0,mode:'ready',score:0,ballsRemaining:3,ball:freshBall(),charge:0,time:0,flippers:flipperSpecs.map(f=>({...f,angle:f.rest,omega:0})),unlocked:new Set(),armed:new Map(),lastAward:new Map(),flashes:new Map(),events:[],message:'Ball 1 ready. Hold the plunger, then release.',microsteps:0};}
 export function launch(state,strength=state.charge){
  if(state.mode!=='ready'||state.ballsRemaining<=0)return false;
  const tension=Math.max(0,Math.min(1,strength));

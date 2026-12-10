@@ -1,0 +1,99 @@
+/* Standalone game presentation; logical canvas and physics remain unchanged. */
+main{max-width:1100px;padding-top:14px}
+.intro h1{margin-bottom:6px}
+.intro>p:last-child{margin-bottom:12px}
+.start-panel{margin:16px auto 24px;padding:16px}
+.start-panel h2{margin:0 0 8px}
+.machine{max-width:860px}
+.pin-cabinet .cabinet-frame{width:min(100%,calc(76svh * .6 + 2 * (var(--cabinet-rail) + var(--cabinet-lip))))}
+.pin-cabinet canvas{width:100%;height:auto;aspect-ratio:3/5}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:600px){main{padding:10px 6px 24px}.machine{padding:6px}.pin-cabinet .cabinet-frame{width:100%}.pin-cabinet{--cabinet-apron-height:30px}.intro>p:last-child{margin-bottom:8px}}
+
+/* Focused vertical play: keep the flippers and controls in the viewport. */
+.has-game .intro,.has-game footer{display:none}
+.has-game header{padding-block:7px}.has-game main{padding:6px 10px 16px}
+.has-game .machine{max-width:760px;padding:8px;margin-bottom:0}
+.has-game .cabinet-frame{width:min(100%,calc((100svh - 300px)*.6 + 2*(var(--cabinet-rail) + var(--cabinet-lip))))}
+.has-game .cabinet-apron{display:none}
+.has-game .hold-controls{margin-top:6px}.has-game .hold-control{min-height:44px;padding:4px 6px}
+.has-game .lifecycle-status{font-size:11px;min-height:16px;margin-top:4px}.has-game .score-feedback{min-height:14px;margin:2px 0 0}
+.has-game canvas{touch-action:none}.plunger-battery{vertical-align:middle;margin-right:4px}
+@media(max-width:600px){.has-game main{padding:4px}.has-game .machine{padding:6px}.has-game .cabinet-frame{width:min(100%,calc((100svh - 275px)*.6 + 12px))}.has-game .utility-controls button{min-width:44px}.has-game .hold-control{font-size:11px}.plunger-battery{width:20px;height:14px;margin:0}}
+
+/* Measure available height instead of scaling the game or its input targets. */
+.has-game main{max-width:1200px;padding:4px 8px 8px}
+.has-game .machine{display:grid;grid-template-columns:210px minmax(0,1fr) 210px;gap:6px 12px;max-width:1160px;padding:6px}
+.has-game .machine-top{grid-column:1/-1;grid-row:1}
+.has-game .stats{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:14px 0;width:110px}
+.has-game .stats output{font-size:28px}.has-game .stats .tension{width:110px}
+.has-game .cabinet-frame{grid-column:2;grid-row:2;align-self:start;width:min(100%,var(--pin-frame-width,440px));margin:auto}
+.has-game .hold-controls{grid-column:2;grid-row:3;margin:0;gap:5px}
+.has-game .hold-control{font-size:12px}.has-game .hold-control small{font-size:9px}
+.has-game .lifecycle-status{grid-column:2;grid-row:4;margin:0;font-size:10px;min-height:15px}
+.has-game .score-feedback{grid-column:3;grid-row:2;align-self:start;justify-self:end;width:110px;font-size:11px;margin-top:14px}
+@media(max-width:940px){
+ .has-game main{padding:4px}.has-game .machine{display:block;max-width:760px;padding:6px}
+ .has-game .stats{width:auto;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:6px 0}
+ .has-game .stats output{font-size:19px}.has-game .stats span,.has-game .stats label{font-size:9px}.has-game .stats .tension{width:26%;min-width:65px}
+ .has-game .cabinet-frame{width:min(100%,var(--pin-frame-width,330px));margin:auto}
+ .has-game .cabinet-frame::before,.has-game .cabinet-frame::after{display:none}
+ .has-game .hold-controls{margin-top:6px}.has-game .hold-control{font-size:11px}
+ .has-game .lifecycle-status{margin-top:4px}.has-game .score-feedback{width:auto;margin:2px 0 0;min-height:13px;font-size:10px}
+}
+
+/* The blueprint surface spans the available room around the vertical machine. */
+.has-game{min-height:100svh;background:#09151e;background-image:linear-gradient(#9bb3c008 1px,transparent 1px),linear-gradient(90deg,#9bb3c008 1px,transparent 1px);background-size:24px 24px}
+.has-game main{max-width:none;width:100%;padding:4px 8px 8px}
+.has-game .machine{max-width:none;width:100%;min-height:calc(100svh - 52px);grid-template-columns:210px minmax(0,1fr) 290px;background:linear-gradient(#9bb3c008 1px,transparent 1px),linear-gradient(90deg,#9bb3c008 1px,transparent 1px),linear-gradient(135deg,#122530,#09151e);background-size:24px 24px,24px 24px,100% 100%;border-color:#465d68;box-shadow:inset 0 1px #a6bec422}
+.has-game .cabinet-frame::before,.has-game .cabinet-frame::after{display:none}
+.pin-highscores{grid-column:3;grid-row:2/5;align-self:start;justify-self:stretch;min-width:0;padding:16px;border-left:1px solid #6c899744;background:#09172288;color:#c8dce6}
+.pin-highscores>.eyebrow{font-size:10px;letter-spacing:.14em;color:#8eacbc}
+.pin-highscores h2{font-size:24px;line-height:1.15;margin:4px 0 20px}
+.pin-highscores table{width:100%;border-collapse:collapse;font:14px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.pin-highscores caption{text-align:left;font-size:11px;color:#a8bfcd;padding-bottom:10px}
+.pin-highscores th{text-align:left;font-size:10px;text-transform:uppercase;color:#8faaba;padding:8px 4px;border-bottom:1px solid #647e8c}
+.pin-highscores td{padding:8px 4px;border-bottom:1px solid #38515f77}
+.pin-highscores th:last-child,.pin-highscores td:last-child{text-align:right}
+.pin-highscores tbody tr:nth-child(-n+3){color:#d9eafa;font-weight:700}
+.pin-highscores .pin-scores-status{font-size:11px;min-height:16px;color:#adbfca;overflow-wrap:anywhere}
+.pin-highscores button{font-size:11px;min-height:44px;padding:7px 10px}
+.pin-scores-all{display:block;font-size:11px;min-height:44px;padding-block:12px}
+.has-game .pin-highscores .score-feedback{width:auto;margin:14px 0 0;color:#c2d9e5;font-size:11px}
+.score-entry{width:min(420px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;background:#101b25;color:#e4eff5;border:2px solid #9dbfce;padding:24px;font:15px/1.6 ui-monospace,monospace}
+.score-entry::backdrop{background:#000b}.score-entry label,.score-entry input{display:block}.score-entry input{width:100%;min-height:48px;margin:8px 0 16px;padding:8px;background:#182b38;border:1px solid #88a5b7;color:#fff;font:24px ui-monospace;letter-spacing:.25em;text-transform:uppercase}.score-entry h2{margin-top:0}.score-entry button{margin:4px 4px 0 0}.score-entry [hidden]{display:none!important}
+@media(max-width:940px){
+ .has-game .machine{display:block;min-height:calc(100svh - 44px)}
+ .pin-highscores{margin-top:20px;padding:18px 10px;border:0;border-top:1px solid #647e8c77}
+ .pin-highscores h2{font-size:22px}.pin-highscores table{max-width:480px}.pin-highscores>.eyebrow{margin-top:0}
+}
+.has-game .cabinet-frame{margin-block:0}.has-game .hold-controls{align-self:start}.pin-highscores td{padding-block:6px}.pin-highscores h2{margin-bottom:14px}
+/* Reuse the compact working machines in the left companion column. */
+.has-game .stats{grid-column:2;grid-row:2;flex-direction:row;width:auto;justify-content:space-between;padding:4px 0;gap:12px}
+.has-game .stats output{font-size:22px}
+.has-game .cabinet-frame{grid-row:3}
+.has-game .hold-controls{grid-row:4}
+.has-game .lifecycle-status{grid-row:5}
+.has-game .pin-highscores{grid-row:2/6}
+.has-game .site-machines{grid-column:1;grid-row:2/6;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;min-width:0;margin:0;padding:8px 0;border:0}
+.has-game .site-machines .machine-unit{max-width:100%}
+.has-game .machine-catalog-notice{flex-basis:auto;font-size:10px}
+@media(max-width:940px){
+ .has-game .site-machines{flex-direction:row;flex-wrap:wrap;justify-content:center;margin-top:20px;gap:16px}
+ .has-game .stats{gap:6px}
+ .has-game .machine-catalog-notice{width:100%}
+}
+/* Gameplay owns the viewport; companion content cannot stretch its grid rows. */
+@media(min-width:941px){
+ .has-game .machine{position:relative;display:block;padding:4px 252px 8px 214px;min-height:calc(100svh - 44px)}
+ .has-game .machine-top{min-height:44px;margin-bottom:4px}
+ .has-game .stats{position:absolute;top:8px;left:10px;width:190px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0}
+ .has-game .stats .tension{width:100%;grid-column:1/-1}
+ .has-game .site-machines{position:absolute;left:8px;top:145px;width:194px;max-height:calc(100svh - 195px);overflow-y:auto;overflow-x:hidden;gap:12px;padding:0 4px 12px}
+ .has-game .pin-highscores{position:absolute;top:8px;right:6px;width:234px;padding:12px}
+ .has-game .cabinet-frame{margin:0 auto}
+ .has-game .hold-controls,.has-game .lifecycle-status{width:min(100%,var(--pin-frame-width,440px));margin-inline:auto}
+ .has-game .hold-controls{margin-top:6px}
+ .has-game .lifecycle-status{margin-top:3px}
+ .pin-highscores h2{font-size:21px}.pin-highscores td{padding-block:5px}
+}

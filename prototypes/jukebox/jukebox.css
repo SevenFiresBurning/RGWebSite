@@ -27,3 +27,5 @@
 .jukebox-artist-panel{display:none}
 
 .compact-record-picker{display:none}
+
+.volume-toggle{display:none}.volume-dialog{width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:20px;border:2px solid #97a284;border-radius:6px;background:#1b2b22;color:#e5e7d2;box-shadow:0 12px 40px #0009}.volume-dialog:not([open]){display:none}.volume-dialog::backdrop{background:#050b09b8}.volume-dialog h2{font:700 20px system-ui;margin:0 0 14px}.volume-dialog .volume-control{display:flex;gap:10px}.volume-dialog .volume{width:100%;min-height:44px;accent-color:#d7c592}.volume-dialog button{min-height:44px;padding:8px 20px}.volume-dialog .volume-close{display:block;margin:16px 0 0 auto}.volume-dialog button:focus-visible,.volume-dialog input:focus-visible{outline:3px solid #bad9f0;outline-offset:3px}

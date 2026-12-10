@@ -18,6 +18,8 @@ for(const sling of slings)for(let i=0;i<3;i++){
  rails.push(line(sling.id,a.x,a.y,b.x,b.y,{restitution:.83,kick:150,points:25,kind:'sling'}));
 }
 export const circles=[
+ {id:'bumper-upper-left',x:140,y:175,radius:20,points:50,kick:170,kind:'bumper'},
+ {id:'bumper-upper-right',x:450,y:225,radius:20,points:50,kick:170,kind:'bumper'},
  {id:'bumper-left',x:200,y:295,radius:34,points:100,kick:220,kind:'bumper'},
  {id:'bumper-right',x:390,y:315,radius:34,points:100,kick:220,kind:'bumper'},
  {id:'bumper-center',x:300,y:445,radius:39,points:150,kick:240,kind:'bumper'},

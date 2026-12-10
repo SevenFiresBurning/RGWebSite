@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {sendInquiry} from '../contact/submission.js';
+const data=new FormData();data.set('name','Submission test');data.set('email','test@example.com');data.set('attachment',new File(['test audio bytes'],'test.mp3',{type:'audio/mpeg'}));
+let sent;
+const success=await sendInquiry('https://formspree.io/f/test',data,async(url,options)=>{sent={url,options};return Response.json({ok:true});});
+assert(success.ok);assert.equal(sent.options.body,data);assert.equal(sent.options.body.get('attachment').name,'test.mp3');assert.equal(sent.options.body.get('attachment').size,16);assert(!Object.hasOwn(sent.options.headers,'Content-Type'),'Browser must generate multipart boundary');
+const unsupported=await sendInquiry('test',data,async()=>Response.json({errors:[{code:'NO_FILE_UPLOADS',message:'Not supported'}]},{status:400}));assert(!unsupported.ok);assert.equal(unsupported.code,'NO_FILE_UPLOADS');assert(unsupported.message.includes('still here'));assert.equal(data.get('attachment').size,16);
+const validation=await sendInquiry('test',data,async()=>Response.json({errors:[{code:'TYPE_EMAIL',message:'Check your email address.'}]},{status:422}));assert(!validation.ok);assert(validation.message.includes('Check your email address.'));
+const network=await sendInquiry('test',data,async()=>{throw new TypeError('Network failed');});assert(!network.ok);assert.equal(network.code,'NETWORK_ERROR');assert.equal(data.get('name'),'Submission test');
+const invalid=await sendInquiry('test',data,async()=>new Response('<html>Error</html>'));assert(!invalid.ok);assert.equal(invalid.code,'INVALID_RESPONSE');
+const rejected=await sendInquiry('test',data,async()=>Response.json({ok:false},{status:200}));assert(!rejected.ok);
+const source=fs.readFileSync('app.js','utf8');assert(!/location.href\s*=\s*['"]mailto:/.test(source));assert(source.includes('if(result.ok){form.reset()'));
+console.log('PASS: multipart file delivery, upload rejection, field errors, network failure, invalid response, false success and no email-app redirect. All requests mocked.');

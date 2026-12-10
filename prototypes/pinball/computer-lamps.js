@@ -1,11 +1,13 @@
 // Vintage panel lamps: visual skin only, using existing bumper dimensions.
 const lamps={
- 'bumper-left':{ref:'L1',dark:'#493411',color:'#e5a448',light:'#ffe6a3'},
- 'bumper-right':{ref:'L2',dark:'#173b2a',color:'#63bf82',light:'#c2f7b5'},
- 'bumper-center':{ref:'L3',dark:'#492020',color:'#ce6654',light:'#ffd1a9'},
- 'hat-rack-rhythm':{ref:'L4',dark:'#173b2a',color:'#63bf82',light:'#c2f7b5'},
- 'ur-in-trouble':{ref:'L5',dark:'#493411',color:'#e5a448',light:'#ffe6a3'},
- 'afterfall':{ref:'L6',dark:'#492020',color:'#ce6654',light:'#ffd1a9'}
+ 'bumper-upper-left':{ref:'R7',dark:'#203441',color:'#82afc7',light:'#d4ebf7'},
+ 'bumper-upper-right':{ref:'R8',dark:'#203441',color:'#82afc7',light:'#d4ebf7'},
+ 'bumper-left':{ref:'R1',dark:'#493411',color:'#e5a448',light:'#ffe6a3'},
+ 'bumper-right':{ref:'R2',dark:'#173b2a',color:'#63bf82',light:'#c2f7b5'},
+ 'bumper-center':{ref:'R3',dark:'#492020',color:'#ce6654',light:'#ffd1a9'},
+ 'hat-rack-rhythm':{ref:'R4',dark:'#173b2a',color:'#63bf82',light:'#c2f7b5'},
+ 'ur-in-trouble':{ref:'R5',dark:'#493411',color:'#e5a448',light:'#ffe6a3'},
+ 'afterfall':{ref:'R6',dark:'#492020',color:'#ce6654',light:'#ffd1a9'}
 };
 export function drawComputerLamp(c,body,activation){
  const lamp=lamps[body.id];if(!lamp)return;

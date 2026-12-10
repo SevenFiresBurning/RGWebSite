@@ -9,7 +9,7 @@ export class HeldControls {
 export function bindInput(root,callbacks,environment={window,document}){
  const {window:windowHost,document:documentHost}=environment;
  const abort=new AbortController(),options={signal:abort.signal},held=new HeldControls(callbacks.change),timers=new Set();
- const keys={ArrowLeft:'left',ArrowRight:'right',' ':'plunger'};
+ const keys={ArrowLeft:'left',ArrowRight:'right',z:'left',Z:'left','/':'right',' ':'plunger'};
  const listen=(host,type,fn,capture=false)=>host.addEventListener(type,fn,{...options,capture});
  for(const button of root.querySelectorAll('[data-hold]')){
   const action=button.dataset.hold;let keyboardClick=false,pull=null;
@@ -31,10 +31,13 @@ export function bindInput(root,callbacks,environment={window,document}){
   if(!root.contains(documentHost.activeElement)||event.target.closest('input,textarea,select,a,summary'))return;
   if(['p','P','Escape'].includes(event.key)){event.preventDefault();if(!event.repeat)callbacks.pause();return;}
   if(event.target.closest('button')&&[' ','Enter'].includes(event.key))return;
-  const action=event.code==='ShiftLeft'?'left':event.code==='ShiftRight'?'right':keys[event.key];if(!action)return;event.preventDefault();if(!event.repeat)held.set('key:'+event.code,action,true);
+  const action=['KeyZ','ShiftLeft'].includes(event.code)?'left':['Slash','ShiftRight'].includes(event.code)?'right':keys[event.key];if(!action)return;event.preventDefault();if(!event.repeat)held.set('key:'+event.code,action,true);
  });
  listen(windowHost,'keyup',event=>{
   const source='key:'+event.code,action=held.sources.get(source);if(action){event.preventDefault();held.set(source,action,false);}
+  // Some platforms omit the first Shift keyup when both Shift keys overlap.
+  // A false modifier state means neither Shift remains physically pressed.
+  if(event.shiftKey===false)for(const code of ['ShiftLeft','ShiftRight']){const id='key:'+code,action=held.sources.get(id);if(action)held.set(id,action,false);}
   // Key-up may reach a different focused control; release keyboard button sources too.
   if([' ','Enter'].includes(event.key))for(const [id,value]of [...held.sources])if(id.startsWith('button:')&&id.endsWith(event.key))held.set(id,value,false);
  },true);
