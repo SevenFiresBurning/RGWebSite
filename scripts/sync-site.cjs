@@ -49,6 +49,7 @@ function metadata(p){const image=p.image||config.defaultSocialImage||'assets/rg-
 <script type="application/ld+json">${JSON.stringify([entity,crumb]).replaceAll('<','\\u003c')}</script>
 <!-- /rg:metadata -->`}
 function yesChefDemoAction(){
+ if(!config.yesChefDemoAvailable)return '<!-- rg:yeschef-demo-action --><!-- /rg:yeschef-demo-action -->';
  const target=new URL(config.yesChefDemoUrl);if(target.protocol!=='https:'||target.hostname==='localhost'||target.hostname==='127.0.0.1')throw new Error('YesChef demo must use a public HTTPS URL');
  const action=config.yesChefDemoAvailable?`<a class="button button--primary yeschef-demo-link" href="${esc(config.yesChefDemoUrl)}">Open YesChef Demo <span aria-hidden="true">→</span></a>`:'<span class="button yeschef-demo-unavailable" aria-disabled="true">Open YesChef Demo</span>';
  return '<!-- rg:yeschef-demo-action --><div class="yeschef-demo-access">'+action+'<p class="yeschef-demo-note">Sample Recipes, Vendors, Events, costs, and operational data. Demo data is stored locally in your browser.</p><p class="yeschef-demo-note">'+(config.yesChefDemoAvailable?'Demo data is stored locally in your browser. No account required.':'Demo deployment pending. The public link will be enabled once the prototype is online.')+'</p></div><!-- /rg:yeschef-demo-action -->';
